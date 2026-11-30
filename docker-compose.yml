@@ -1,0 +1,14 @@
+# Optional: use this instead of `npm run db:start` if you have Docker.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: powerplan
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:

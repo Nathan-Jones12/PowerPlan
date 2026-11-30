@@ -1,0 +1,23 @@
+# Render Blueprint for the PowerPlan API. Secrets are set in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: powerplan-api
+    runtime: node
+    plan: free
+    rootDir: .
+    # Migrations run during build because pre-deploy commands are not available on the free plan.
+    # --include=dev: NODE_ENV=production would otherwise skip TypeScript/tsx.
+    buildCommand: npm ci --include=dev && npm run build -w apps/api && npm run migrate -w db
+    startCommand: npm run start -w apps/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false

@@ -1,0 +1,23 @@
+{
+  "name": "powerplan",
+  "private": true,
+  "workspaces": ["apps/api", "apps/web", "db"],
+  "scripts": {
+    "db:start": "npm run start -w db",
+    "db:migrate": "npm run migrate -w db",
+    "db:reset": "npm run reset -w db",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

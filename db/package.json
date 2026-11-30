@@ -1,0 +1,19 @@
+{
+  "name": "db",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx scripts/local-db.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "reset": "tsx scripts/migrate.ts --reset"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "tsx": "^4.23.15"
+  }
+}
