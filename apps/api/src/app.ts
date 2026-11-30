@@ -2,21 +2,31 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
-import { corsOrigins } from './env.js';
+import { corsOrigins, env } from './env.js';
 import { errorHandler, notFound } from './lib/errors.js';
+import { originCheck } from './lib/origin-check.js';
+import { defaultRateLimits, type RateLimits } from './lib/rate-limit.js';
 import { healthRouter } from './routes/health.js';
+import { authRouter } from './routes/auth.js';
+import { meRouter } from './routes/me.js';
 
-export function createApp() {
+export type AppOptions = { rateLimits?: Partial<RateLimits> };
+
+export function createApp(options: AppOptions = {}) {
   const app = express();
+  const rateLimits = { ...defaultRateLimits, ...options.rateLimits };
 
-  app.set('trust proxy', 1); // Render / Vercel sit behind a proxy; needed for secure cookies + rate limits
+  app.set('trust proxy', env.TRUST_PROXY);
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors({ origin: corsOrigins, credentials: true }));
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
+  app.use(originCheck(corsOrigins));
 
   app.use('/api/health', healthRouter);
+  app.use('/api/auth', authRouter(rateLimits));
+  app.use('/api/me', meRouter);
 
   app.use(notFound);
   app.use(errorHandler);

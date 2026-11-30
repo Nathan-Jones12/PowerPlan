@@ -8,6 +8,9 @@ const EnvSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   // Comma-separated list, e.g. "https://powerplan.vercel.app,http://localhost:3000"
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
+  // Proxy hops in front of the API (Render = 1; Vercel rewrite + Render = 2). Used for req.ip.
+  TRUST_PROXY: z.coerce.number().int().min(0).default(1),
+  SESSION_DAYS: z.coerce.number().int().min(1).max(30).default(7),
 });
 
 export type Env = z.infer<typeof EnvSchema>;
@@ -25,3 +28,4 @@ export const env = loadEnv();
 export const corsOrigins = env.CORS_ORIGIN.split(',')
   .map((o) => o.trim())
   .filter(Boolean);
+export const isProduction = env.NODE_ENV === 'production';

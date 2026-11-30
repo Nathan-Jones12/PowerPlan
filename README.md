@@ -52,8 +52,8 @@ never edit a migration that has already been applied in production.
 
 | Piece | Host | Env vars |
 | --- | --- | --- |
-| Web | Vercel (root directory `apps/web`) | `NEXT_PUBLIC_API_URL` |
-| API | Render web service (`render.yaml`) | `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN` |
+| Web | Vercel (root directory `apps/web`) | `API_ORIGIN` (the Render URL; `/api/*` is forwarded there) |
+| API | Render web service (`render.yaml`) | `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN` (the Vercel URL), `TRUST_PROXY=2` |
 | Database | Neon | — |
 
 The API health check is `GET /api/health`. Never commit secrets; they live in each host's settings

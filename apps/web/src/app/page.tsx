@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { ApiStatus } from '@/components/ApiStatus';
+import { Disclaimer } from '@/components/Disclaimer';
 
 export default function Home() {
   return (
@@ -11,11 +13,22 @@ export default function Home() {
         Pick your goal, where you train, your equipment and any limitations. PowerPlan narrows the
         exercise library to what fits, suggests easier swaps and checks your plan for problems.
       </p>
+      <div className="flex flex-wrap gap-3">
+        <Link
+          href="/signup"
+          className="inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90"
+        >
+          Get started
+        </Link>
+        <Link
+          href="/login"
+          className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5"
+        >
+          Log in
+        </Link>
+      </div>
       <ApiStatus />
-      <p className="border-t border-line pt-6 text-xs text-muted">
-        PowerPlan gives general fitness guidance, not medical advice. Check with a doctor before
-        starting a new exercise program.
-      </p>
+      <Disclaimer className="border-t border-line pt-6" />
     </main>
   );
 }
