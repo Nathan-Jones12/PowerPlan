@@ -41,6 +41,7 @@ If you prefer Docker, `docker compose up` gives the same Postgres on port 5432.
 | --- | --- |
 | `npm run db:start` | Run local Postgres and apply migrations |
 | `npm run db:migrate` | Apply new migrations to `DATABASE_URL` |
+| `npm run db:seed` | Load the exercise library + limitation tags (safe to re-run) |
 | `npm run db:reset` | Drop and rebuild the local database (refuses hosted DBs) |
 | `npm run lint` / `typecheck` / `test` / `build` | Run across all workspaces |
 
@@ -59,5 +60,7 @@ The API health check is `GET /api/health`. Never commit secrets; they live in ea
 and in local `.env` files, which are git-ignored.
 
 ## Credits
+
+Limitation tags: see [`db/tags/README.md`](db/tags/README.md).
 
 Exercise data: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (public domain).

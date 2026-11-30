@@ -1,0 +1,76 @@
+slug,limitation,level,note
+bodyweight-squat,knee,caution,Deep knee bend. Try a shallower range or squat to a chair.
+bodyweight-squat,seated,avoid,Standing exercise.
+goblet-squat,knee,caution,Loaded deep knee bend. Try a shallower range.
+goblet-squat,lower_back,caution,Holding a weight in front adds load to the back. Keep your chest up.
+goblet-squat,seated,avoid,Standing exercise.
+goblet-squat,surgery,caution,Loaded lower-body lift. Follow your surgeon's guidance.
+dumbbell-squat,knee,caution,Loaded deep knee bend. Try a shallower range.
+dumbbell-squat,lower_back,caution,Heavier dumbbells add load through the back.
+dumbbell-squat,seated,avoid,Standing exercise.
+dumbbell-squat,surgery,caution,Loaded lower-body lift. Follow your surgeon's guidance.
+dumbbell-lunges,knee,caution,Lunges put a lot of load on the front knee.
+dumbbell-lunges,pregnancy,caution,Balance can change during pregnancy. Hold on to support or try a split squat.
+dumbbell-lunges,seated,avoid,Standing exercise.
+dumbbell-lunges,surgery,caution,Loaded lower-body lift that needs balance. Follow your surgeon's guidance.
+split-squat-with-dumbbells,knee,caution,Loads the front knee. Keep the range comfortable.
+split-squat-with-dumbbells,pregnancy,caution,Needs balance. Hold on to support.
+split-squat-with-dumbbells,seated,avoid,Standing exercise.
+dumbbell-step-ups,knee,caution,Stepping up loads the knee. Use a lower step.
+dumbbell-step-ups,pregnancy,caution,Needs balance. Use a low step and hold on to support.
+dumbbell-step-ups,seated,avoid,Standing exercise.
+dumbbell-step-ups,surgery,caution,Loaded lower-body lift that needs balance. Follow your surgeon's guidance.
+butt-lift-bridge,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+butt-lift-bridge,seated,avoid,Floor exercise.
+single-leg-glute-bridge,lower_back,caution,Keep your hips level. Stop if you feel it in your lower back.
+single-leg-glute-bridge,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+single-leg-glute-bridge,seated,avoid,Floor exercise.
+stiff-legged-dumbbell-deadlift,lower_back,caution,Bending at the hips loads the lower back. Keep your back flat and the weight light.
+stiff-legged-dumbbell-deadlift,heart,caution,Heavy pulls can raise blood pressure. Breathe out as you lift and don't hold your breath.
+stiff-legged-dumbbell-deadlift,seated,avoid,Standing exercise.
+stiff-legged-dumbbell-deadlift,surgery,caution,Loaded hip hinge. Follow your surgeon's guidance.
+pushups,wrist,caution,Puts your bodyweight on bent wrists. Try holding dumbbell handles to keep wrists straight.
+pushups,shoulder,caution,Can strain sore shoulders. Keep elbows at about 45 degrees.
+pushups,pregnancy,caution,Later in pregnancy an incline push-up may be more comfortable.
+pushups,seated,avoid,Floor exercise.
+pushups,surgery,caution,Bodyweight exercise that needs core bracing. Follow your surgeon's guidance.
+incline-push-up,wrist,caution,Puts weight on bent wrists.
+incline-push-up,seated,avoid,Standing exercise.
+dumbbell-floor-press,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+dumbbell-floor-press,seated,avoid,Floor exercise.
+dumbbell-shoulder-press,shoulder,caution,Overhead pressing can aggravate the shoulder. Press only as high as feels comfortable.
+dumbbell-shoulder-press,heart,caution,Overhead lifting can raise blood pressure. Use light weights and keep breathing.
+dumbbell-shoulder-press,surgery,caution,Overhead lifting. Follow your surgeon's guidance.
+seated-dumbbell-press,shoulder,caution,Overhead pressing can aggravate the shoulder. Press only as high as feels comfortable.
+seated-dumbbell-press,heart,caution,Overhead lifting can raise blood pressure. Use light weights and keep breathing.
+side-lateral-raise,shoulder,caution,Stop below shoulder height if it pinches.
+one-arm-dumbbell-row,seated,avoid,Needs a bent-over position.
+bent-over-two-dumbbell-row,lower_back,caution,Holding a bent-over position loads the lower back. A one-arm row with support may be easier.
+bent-over-two-dumbbell-row,seated,avoid,Needs a bent-over position.
+bent-over-two-dumbbell-row,pregnancy,caution,Bent-over position. A supported one-arm row may be more comfortable.
+dumbbell-bicep-curl,wrist,caution,Palms-up grip can strain the wrist. Hammer curls may be easier.
+tricep-dumbbell-kickback,lower_back,caution,Needs a bent-over position. Support yourself on a bench.
+tricep-dumbbell-kickback,seated,avoid,Needs a bent-over position.
+plank,heart,caution,Holding still and bracing can raise blood pressure. Keep breathing and keep holds short.
+plank,pregnancy,caution,"Bracing can strain the abdomen as pregnancy progresses. Try an incline plank, hands on a bench."
+plank,shoulder,caution,Puts weight through the shoulders.
+plank,seated,avoid,Floor exercise.
+plank,surgery,caution,"Heavy core bracing, especially after abdominal surgery. Follow your surgeon's guidance."
+dead-bug,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+dead-bug,seated,avoid,Floor exercise.
+crunches,pregnancy,avoid,Crunches are usually avoided during pregnancy because they strain the abdominal wall.
+crunches,lower_back,caution,Repeated bending of the spine can aggravate back pain.
+crunches,seated,avoid,Floor exercise.
+crunches,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+mountain-climbers,wrist,caution,Puts weight on bent wrists.
+mountain-climbers,shoulder,caution,Puts weight through the shoulders.
+mountain-climbers,pregnancy,caution,Fast and intense. Slow it down or step instead.
+mountain-climbers,heart,caution,High intensity raises heart rate quickly. Go at an easy pace.
+mountain-climbers,seated,avoid,Floor exercise.
+mountain-climbers,surgery,caution,High-intensity exercise. Follow your surgeon's guidance.
+freehand-jump-squat,knee,avoid,Jump landings put high load on the knees.
+freehand-jump-squat,pregnancy,avoid,High-impact jumping.
+freehand-jump-squat,heart,caution,High intensity raises heart rate quickly.
+freehand-jump-squat,seated,avoid,Standing jumping exercise.
+freehand-jump-squat,surgery,avoid,High-impact exercise.
+freehand-jump-squat,lower_back,caution,Landings jar the spine. Land softly.

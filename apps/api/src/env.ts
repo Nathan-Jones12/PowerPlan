@@ -22,4 +22,6 @@ function loadEnv(): Env {
 }
 
 export const env = loadEnv();
-export const corsOrigins = env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean);
+export const corsOrigins = env.CORS_ORIGIN.split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);

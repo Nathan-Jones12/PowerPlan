@@ -18,7 +18,8 @@ export function ApiStatus() {
       })
       .catch((e: unknown) => {
         if (cancelled) return;
-        const message = e instanceof ApiError && e.status === 503 ? 'Database is down' : 'API unreachable';
+        const message =
+          e instanceof ApiError && e.status === 503 ? 'Database is down' : 'API unreachable';
         setState({ kind: 'error', message });
       });
     return () => {

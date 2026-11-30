@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { migrate } from './migrate.ts';
+import { seed } from './seed.ts';
 
 const PORT = Number(process.env.PGPORT ?? 5432);
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '..', '.pgdata');
@@ -37,6 +38,15 @@ async function main() {
   const base = `postgres://postgres:postgres@localhost:${PORT}`;
   const applied = await migrate(`${base}/powerplan`);
   console.log(applied.length ? `Applied: ${applied.join(', ')}` : 'powerplan is up to date.');
+
+  // First run (or after db:reset): load the exercise library.
+  const client = pgServer.getPgClient('powerplan');
+  await client.connect();
+  const { rows } = await client.query<{ n: number }>('SELECT count(*)::int AS n FROM exercises');
+  await client.end();
+  if (rows[0].n === 0) {
+    await seed(`${base}/powerplan`);
+  }
 
   console.log(`\nPostgres running on port ${PORT}`);
   console.log(`  DATABASE_URL=${base}/powerplan`);

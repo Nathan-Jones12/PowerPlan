@@ -1,10 +1,15 @@
 {
   "name": "powerplan",
   "private": true,
-  "workspaces": ["apps/api", "apps/web", "db"],
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "db"
+  ],
   "scripts": {
     "db:start": "npm run start -w db",
     "db:migrate": "npm run migrate -w db",
+    "db:seed": "npm run seed -w db",
     "db:reset": "npm run reset -w db",
     "dev:api": "npm run dev -w apps/api",
     "dev:web": "npm run dev -w apps/web",

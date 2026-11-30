@@ -2,7 +2,10 @@
  * Typed client for the PowerPlan API. Every request sends cookies (the auth session is an
  * HTTP-only cookie set by the API) and turns `{ error }` responses into an ApiError.
  */
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(
+  /\/$/,
+  '',
+);
 
 export class ApiError extends Error {
   constructor(
@@ -21,7 +24,10 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(`${API_URL}${path}`, { ...init, headers, credentials: 'include' });
   } catch {
-    throw new ApiError(0, 'Cannot reach the PowerPlan server. Check your connection and try again.');
+    throw new ApiError(
+      0,
+      'Cannot reach the PowerPlan server. Check your connection and try again.',
+    );
   }
 
   const body = res.status === 204 ? null : await res.json().catch(() => null);
