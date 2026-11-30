@@ -46,6 +46,8 @@ describe('equipment', () => {
     [{ name: 'Band Assisted Pull-Up', equipment: 'other' }, ['pull-up bar', 'resistance bands']],
     [{ name: 'Dumbbell Flyes', equipment: 'dumbbell' }, ['bench', 'dumbbells']],
     [{ name: 'Barbell Hip Thrust', equipment: 'barbell' }, ['barbell', 'bench']],
+    [{ name: 'Dumbbell Step Ups', equipment: 'dumbbell' }, ['bench', 'dumbbells']],
+    [{ name: 'Step-up with Knee Raise', equipment: 'body only' }, ['bench']],
   ])('%o → %o', (o, expected) => {
     expect(mapEquipment(ex(o))).toEqual(expected);
   });

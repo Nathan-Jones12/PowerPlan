@@ -145,6 +145,9 @@ const NEEDS_BENCH_BY_NAME = new Set([
   'Lying Triceps Press',
   'EZ-Bar Skullcrusher',
   'Barbell Hip Thrust',
+  'Barbell Step Ups', // step onto a box or bench
+  'Dumbbell Step Ups',
+  'Step-up with Knee Raise',
 ]);
 const PLATE = /\bplate\b|svend press/i;
 const BODYWEIGHT_PLYO = /hop|leap|sprint drill|stride jump|push-off|hurdle/i;

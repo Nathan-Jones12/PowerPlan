@@ -74,3 +74,77 @@ freehand-jump-squat,heart,caution,High intensity raises heart rate quickly.
 freehand-jump-squat,seated,avoid,Standing jumping exercise.
 freehand-jump-squat,surgery,avoid,High-impact exercise.
 freehand-jump-squat,lower_back,caution,Landings jar the spine. Land softly.
+barbell-squat,knee,caution,Heavy loaded knee bend. Use a box or shallower depth and lighter weight.
+barbell-squat,lower_back,caution,The bar on your back loads the spine. A leg press or goblet squat may be easier.
+barbell-squat,shoulder,caution,Holding the bar on your back needs good shoulder mobility.
+barbell-squat,wrist,caution,Holding the bar can bend the wrists back. Keep wrists straight.
+barbell-squat,heart,caution,Heavy lifts can raise blood pressure sharply. Use lighter weights and don't hold your breath.
+barbell-squat,pregnancy,caution,Heavy spinal loading. Lighter goblet or bodyweight squats may be more comfortable.
+barbell-squat,seated,avoid,Standing exercise.
+barbell-squat,surgery,avoid,Heavy loaded lift. Wait until your surgeon clears you for heavy lifting.
+box-squat,knee,caution,Loaded knee bend. Set the box high enough to keep it comfortable.
+box-squat,lower_back,caution,The bar on your back loads the spine. Sit down to the box gently.
+box-squat,shoulder,caution,Holding the bar on your back needs good shoulder mobility.
+box-squat,heart,caution,Heavy lifts can raise blood pressure sharply. Use lighter weights and don't hold your breath.
+box-squat,seated,avoid,Standing exercise.
+box-squat,surgery,avoid,Heavy loaded lift. Wait until your surgeon clears you for heavy lifting.
+leg-press,knee,caution,Keep the range comfortable and don't lock your knees at the top.
+leg-press,lower_back,caution,Lowering too deep can round your lower back off the seat. Keep your back flat on the pad.
+leg-press,heart,caution,Heavy pressing while lying back can raise blood pressure. Use moderate weights and keep breathing.
+leg-press,pregnancy,caution,Reclined position and pressure on the abdomen at depth. Use a shallow range.
+leg-press,surgery,caution,Loaded leg exercise. Follow your surgeon's guidance.
+leg-extensions,knee,caution,Loads the front of the knee. Use light weights and a pain-free range.
+bodyweight-walking-lunge,knee,caution,Lunges put a lot of load on the front knee.
+bodyweight-walking-lunge,pregnancy,caution,Needs balance while moving. Try a stationary split squat holding support.
+bodyweight-walking-lunge,seated,avoid,Standing exercise.
+step-up-with-knee-raise,knee,caution,Stepping up loads the knee. Use a lower step.
+step-up-with-knee-raise,pregnancy,caution,Needs balance on one leg. Use a low step and hold on to support.
+step-up-with-knee-raise,seated,avoid,Standing exercise.
+romanian-deadlift,lower_back,caution,Bending at the hips with a barbell loads the lower back. Keep your back flat and the weight light.
+romanian-deadlift,heart,caution,Heavy pulls can raise blood pressure. Breathe out as you lift and don't hold your breath.
+romanian-deadlift,pregnancy,caution,Hip hinge with a load. Lighter weights or glute bridges may be more comfortable.
+romanian-deadlift,seated,avoid,Standing exercise.
+romanian-deadlift,surgery,avoid,Heavy loaded lift. Wait until your surgeon clears you for heavy lifting.
+barbell-deadlift,lower_back,caution,Lifting a heavy bar from the floor loads the lower back. A trap bar deadlift or glute bridge may be easier.
+barbell-deadlift,knee,caution,Start position needs a deep knee bend.
+barbell-deadlift,heart,caution,Heavy pulls can raise blood pressure sharply. Use lighter weights and don't hold your breath.
+barbell-deadlift,pregnancy,caution,Heavy lifting from the floor. Lighter hip-hinge exercises may be more comfortable.
+barbell-deadlift,seated,avoid,Standing exercise.
+barbell-deadlift,surgery,avoid,Heavy loaded lift. Wait until your surgeon clears you for heavy lifting.
+trap-bar-deadlift,lower_back,caution,Loads the lower back (less than a straight bar). Keep your back flat.
+trap-bar-deadlift,knee,caution,Start position bends the knees more than a straight-bar deadlift.
+trap-bar-deadlift,heart,caution,Heavy pulls can raise blood pressure sharply. Use lighter weights and don't hold your breath.
+trap-bar-deadlift,seated,avoid,Standing exercise.
+trap-bar-deadlift,surgery,avoid,Heavy loaded lift. Wait until your surgeon clears you for heavy lifting.
+kettlebell-one-legged-deadlift,lower_back,caution,Hip hinge on one leg. Keep your back flat and the weight light.
+kettlebell-one-legged-deadlift,knee,caution,Balancing on one leg loads the standing knee.
+kettlebell-one-legged-deadlift,pregnancy,caution,Needs balance on one leg. Hold on to support.
+kettlebell-one-legged-deadlift,seated,avoid,Standing exercise.
+barbell-hip-thrust,pregnancy,caution,The bar rests across your hips and abdomen. Bodyweight glute bridges may be more comfortable.
+barbell-hip-thrust,lower_back,caution,Don't arch your lower back at the top. Finish the move with your glutes.
+barbell-hip-thrust,seated,avoid,Floor exercise.
+barbell-hip-thrust,surgery,caution,"Load rests on the hips, especially after abdominal or hip surgery. Follow your surgeon's guidance."
+band-good-morning,lower_back,caution,Bending at the hips loads the lower back. Keep the range small.
+band-good-morning,shoulder,caution,The band loops behind your neck. Stop if it strains your neck or shoulders.
+band-good-morning,seated,avoid,Standing exercise.
+glute-kickback,wrist,caution,Kneeling on your hands puts weight on bent wrists. Try resting on your forearms.
+glute-kickback,lower_back,caution,Don't arch your lower back as the leg lifts.
+glute-kickback,knee,caution,Kneeling puts pressure on the knee. Use a cushioned mat.
+glute-kickback,seated,avoid,Floor exercise.
+lying-leg-curls,pregnancy,avoid,Lying face down on the abdomen.
+lying-leg-curls,lower_back,caution,Your hips can lift off the pad and arch the back. Use a lighter weight.
+seated-leg-curl,knee,caution,Loads the back of the knee. Use a pain-free range.
+ball-leg-curl,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+ball-leg-curl,lower_back,caution,Keep your hips lifted without arching your lower back.
+ball-leg-curl,seated,avoid,Floor exercise.
+superman,lower_back,caution,Arching the back can aggravate back pain. Lift only a little.
+superman,pregnancy,avoid,Lying face down on the abdomen.
+superman,shoulder,caution,Arms held overhead. Keep arms by your sides if your shoulders hurt.
+superman,seated,avoid,Floor exercise.
+superman,surgery,caution,"Lying on the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+monster-walk,knee,caution,A band around the knees adds sideways pressure. Place it above the knees.
+monster-walk,seated,avoid,Standing exercise.
+standing-calf-raises,lower_back,caution,The shoulder pads press weight down through your spine. Try calf raises with dumbbells or bands.
+standing-calf-raises,seated,avoid,Standing exercise.
+calf-raises-with-bands,shoulder,caution,Holding the band handles up at your shoulders. Hold them lower if it hurts.
+calf-raises-with-bands,seated,avoid,Standing exercise.
