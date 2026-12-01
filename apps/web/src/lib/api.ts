@@ -239,3 +239,27 @@ export type SessionSummary = {
   setCount: number;
   painCount: number;
 };
+
+export type WeekVolume = { weekStart: string; total: number; muscles: Record<string, number> };
+export type ProgressSummary = {
+  timeZone: string;
+  streakWeeks: number;
+  workoutsThisWeek: number;
+  totalWorkouts: number;
+  lastWorkout: string | null;
+  weeklyVolume: WeekVolume[];
+  strengthExercises: { id: number; slug: string; name: string; workouts: number }[];
+};
+export type ExerciseProgressPoint = {
+  sessionId: string;
+  date: string;
+  startedAt: string;
+  bestE1rmKg: number | null;
+  topWeightKg: number | null;
+  totalReps: number;
+  sets: number;
+};
+export type ExerciseProgress = {
+  exercise: { id: number; slug: string; name: string };
+  points: ExerciseProgressPoint[];
+};

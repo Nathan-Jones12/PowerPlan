@@ -8,6 +8,8 @@
   --accent: #c2410c;
   --on-accent: #ffffff;
   --danger: #b91c1c;
+  /* Chart marks (validated: lightness band + 3:1 contrast on the surface). */
+  --chart-1: #c2410c;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +21,7 @@
     --accent: #fb923c;
     --on-accent: #1c0a00;
     --danger: #f87171;
+    --chart-1: #ea580c;
   }
 }
 
@@ -30,6 +33,7 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
+  --color-chart-1: var(--chart-1);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

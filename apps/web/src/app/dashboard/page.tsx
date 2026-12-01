@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AppHeader } from '@/components/AppHeader';
 import { ProfileSummary } from '@/components/ProfileSummary';
 import { Disclaimer } from '@/components/Disclaimer';
+import { ProgressSection } from '@/components/progress/ProgressSection';
 import { useMe } from '@/lib/useMe';
 
 export default function DashboardPage() {
@@ -47,6 +48,10 @@ export default function DashboardPage() {
                     Browse exercises for you
                   </Link>
                 </div>
+                <ProgressSection
+                  units={me.me.profile.units}
+                  daysPerWeek={me.me.profile.daysPerWeek}
+                />
               </>
             ) : (
               <section className="rounded-xl border border-line p-6">
