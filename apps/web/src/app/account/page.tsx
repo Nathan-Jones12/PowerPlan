@@ -9,12 +9,17 @@ import { AppHeader } from '@/components/AppHeader';
 import { Field } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { FormError } from '@/components/ui/FormError';
+import { useResetOnHide } from '@/lib/useResetOnHide';
 
 export default function AccountPage() {
   const router = useRouter();
   const me = useMe();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  useResetOnHide(() => {
+    setBusy(false);
+    setError(null);
+  });
 
   async function deleteAccount(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

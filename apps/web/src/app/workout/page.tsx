@@ -13,6 +13,7 @@ import {
   type SessionSummary,
 } from '@/lib/api';
 import { useMe } from '@/lib/useMe';
+import { useResetOnHide } from '@/lib/useResetOnHide';
 import { prescriptionSummary } from '@/lib/plans';
 import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/ui/Button';
@@ -39,6 +40,10 @@ export default function WorkoutPage() {
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState<string | null>(null);
+
+  // Next keeps this page alive (React Activity) while a workout runs. Without this, coming back
+  // would still show "starting" and every Start button would stay disabled.
+  useResetOnHide(() => setStarting(null));
 
   useEffect(() => {
     (async () => {

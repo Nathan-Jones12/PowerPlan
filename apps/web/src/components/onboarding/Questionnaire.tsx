@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useResetOnHide } from '@/lib/useResetOnHide';
 import {
   ApiError,
   put,
@@ -110,6 +111,12 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Reopening the questionnaire ("Edit profile") starts again at the first step.
+  useResetOnHide(() => {
+    setBusy(false);
+    setError(null);
+    setStepIndex(0);
+  });
 
   // Move focus to the new step's heading so keyboard and screen-reader users know where they are.
   const headingRef = useRef<HTMLHeadingElement>(null);

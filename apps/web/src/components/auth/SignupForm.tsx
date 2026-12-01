@@ -8,11 +8,16 @@ import { Field } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { FormError } from '@/components/ui/FormError';
 import { DISCLAIMER } from '@/components/Disclaimer';
+import { useResetOnHide } from '@/lib/useResetOnHide';
 
 export function SignupForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  useResetOnHide(() => {
+    setBusy(false);
+    setError(null);
+  });
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

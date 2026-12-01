@@ -13,6 +13,7 @@ import {
   type PlanTemplate,
 } from '@/lib/api';
 import { useMe } from '@/lib/useMe';
+import { useResetOnHide } from '@/lib/useResetOnHide';
 import { GOAL_LABELS } from '@/lib/questionnaire';
 import { TEMPLATES } from '@/lib/plans';
 import { AppHeader } from '@/components/AppHeader';
@@ -48,6 +49,12 @@ function NewPlanForm({ defaultGoal }: { defaultGoal: GoalKey }) {
   const [template, setTemplate] = useState<PlanTemplate>('full_body');
   const [goal, setGoal] = useState<GoalKey>(defaultGoal);
   const [busy, setBusy] = useState(false);
+
+  // Next keeps this page alive after router.push to the new plan; start fresh when it's shown again.
+  useResetOnHide(() => {
+    setBusy(false);
+    setName('');
+  });
   const [error, setError] = useState<string | null>(null);
 
   async function submit(e: FormEvent) {
