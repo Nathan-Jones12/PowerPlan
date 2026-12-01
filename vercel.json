@@ -4,7 +4,7 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "dist/index.mjs",
+      "entrypoint": "vercel-entry.mjs",
       "installCommand": "cd ../.. && npm ci",
       "buildCommand": "npm run build:vercel"
     },
