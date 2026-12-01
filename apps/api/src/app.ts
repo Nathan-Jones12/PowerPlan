@@ -10,6 +10,7 @@ import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
 import { profileRouter } from './routes/profile.js';
+import { exercisesRouter } from './routes/exercises.js';
 import { referenceRouter } from './routes/reference.js';
 
 export type AppOptions = { rateLimits?: Partial<RateLimits> };
@@ -30,6 +31,7 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/auth', authRouter(rateLimits));
   app.use('/api/me', meRouter);
   app.use('/api/profile', profileRouter);
+  app.use('/api/exercises', exercisesRouter);
   app.use('/api', referenceRouter); // /api/goals, /api/equipment, /api/limitations
 
   app.use(notFound);
