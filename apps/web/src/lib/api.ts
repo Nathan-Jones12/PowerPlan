@@ -90,3 +90,51 @@ export type Profile = {
   clearancePending: string[];
 };
 export type Me = { user: User; profile: Profile | null };
+
+export type Warning = {
+  limitation: string;
+  limitationName: string;
+  level: 'avoid' | 'caution';
+  note: string;
+};
+export type ExerciseCard = {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  mechanic: string | null;
+  movementPattern: string | null;
+  primaryMuscle: string;
+  secondaryMuscles: string[];
+  difficulty: 1 | 2 | 3;
+  imageUrl: string | null;
+  equipment: string[];
+  /** false = not yet checked against limitations. */
+  checked: boolean;
+  warnings: Warning[];
+};
+export type HiddenCounts = {
+  equipment: number;
+  avoid: number;
+  difficulty: number;
+  unchecked: number;
+};
+export type ExerciseList = {
+  exercises: ExerciseCard[];
+  total: number;
+  page: number;
+  pageSize: number;
+  hidden: HiddenCounts | null;
+};
+export type ExerciseDetail = ExerciseCard & {
+  imageUrls: string[];
+  instructions: string[];
+  source: string | null;
+  license: string | null;
+};
+export type Fit = { visible: true } | { visible: false; reason: keyof HiddenCounts };
+export type SwapReason = 'easier' | 'joint_friendly' | 'no_equipment' | 'seated';
+export type Alternative = ExerciseCard & {
+  score: number;
+  tags: { reason: SwapReason; limitation: string | null; limitationName: string | null }[];
+};

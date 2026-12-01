@@ -27,6 +27,12 @@ export default function DashboardPage() {
             {me.me.profile ? (
               <>
                 <ProfileSummary profile={me.me.profile} />
+                <Link
+                  href="/library"
+                  className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Browse exercises for you
+                </Link>
                 <p className="text-muted">Your plans will show up here.</p>
               </>
             ) : (

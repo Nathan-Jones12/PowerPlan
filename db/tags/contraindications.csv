@@ -226,3 +226,121 @@ inverted-row,seated,avoid,Needs you to hang under a bar.
 reverse-flyes,lower_back,caution,Holding a bent-over position loads the lower back. Lie face down on an incline bench instead.
 reverse-flyes,pregnancy,caution,Bent-over position. A band pull-apart may be more comfortable.
 reverse-flyes,seated,avoid,Needs a bent-over position.
+cable-rear-delt-fly,shoulder,caution,Keep the weight light and stop if it pinches.
+cable-rear-delt-fly,seated,avoid,Standing exercise.
+barbell-curl,wrist,caution,A straight bar locks your wrists palms-up. Hammer curls may be easier.
+barbell-curl,lower_back,caution,Don't lean back to swing the weight up.
+barbell-curl,seated,avoid,Standing exercise.
+push-up-to-side-plank,wrist,caution,Puts your bodyweight on bent wrists.
+push-up-to-side-plank,shoulder,caution,The side plank puts your bodyweight through one shoulder.
+push-up-to-side-plank,pregnancy,caution,"Bracing and twisting strain the abdomen as pregnancy progresses. An incline push-up may be more comfortable."
+push-up-to-side-plank,surgery,caution,Bodyweight exercise that needs core bracing. Follow your surgeon's guidance.
+push-up-to-side-plank,seated,avoid,Floor exercise.
+reverse-crunch,lower_back,caution,Lifting your hips can strain the lower back. Keep it slow and small.
+reverse-crunch,pregnancy,avoid,Crunches are usually avoided during pregnancy because they strain the abdominal wall.
+reverse-crunch,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+reverse-crunch,seated,avoid,Floor exercise.
+oblique-crunches,lower_back,caution,Repeated bending and twisting can aggravate back pain.
+oblique-crunches,pregnancy,avoid,Crunches are usually avoided during pregnancy because they strain the abdominal wall.
+oblique-crunches,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+oblique-crunches,seated,avoid,Floor exercise.
+russian-twist,lower_back,caution,Twisting while leaning back loads the lower back.
+russian-twist,pregnancy,avoid,Twisting crunches are usually avoided during pregnancy because they strain the abdominal wall.
+russian-twist,surgery,caution,"Twisting under load strains the abdomen. Follow your surgeon's guidance."
+russian-twist,seated,avoid,Sitting on the floor.
+pallof-press,surgery,caution,Core bracing exercise. Follow your surgeon's guidance.
+cable-crunch,lower_back,caution,Repeated bending of the spine under load can aggravate back pain.
+cable-crunch,knee,caution,Kneeling puts pressure on the knees. Use a cushioned mat.
+cable-crunch,pregnancy,avoid,Crunches are usually avoided during pregnancy because they strain the abdominal wall.
+cable-crunch,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+cable-crunch,seated,avoid,Kneeling exercise.
+hanging-leg-raise,shoulder,caution,Hanging from a bar can aggravate the shoulder.
+hanging-leg-raise,lower_back,caution,Swinging the legs up can strain the lower back. Keep it slow.
+hanging-leg-raise,pregnancy,avoid,Hanging leg raises strain the abdominal wall and are usually avoided during pregnancy.
+hanging-leg-raise,heart,caution,Hanging and lifting your legs can raise blood pressure. Keep breathing throughout.
+hanging-leg-raise,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+hanging-leg-raise,seated,avoid,Needs you to hang from a bar.
+flat-bench-lying-leg-raise,lower_back,caution,Lowering both legs can arch the lower back. Bend your knees or keep the range small.
+flat-bench-lying-leg-raise,pregnancy,avoid,Leg raises strain the abdominal wall and are usually avoided during pregnancy.
+flat-bench-lying-leg-raise,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+flat-bench-lying-leg-raise,seated,avoid,Lying on a bench.
+seated-leg-tucks,lower_back,caution,Leaning back loads the lower back. Hold the bench and keep the range small.
+seated-leg-tucks,pregnancy,avoid,Leg tucks strain the abdominal wall and are usually avoided during pregnancy.
+seated-leg-tucks,surgery,caution,"Strains the abdomen, especially after abdominal surgery. Follow your surgeon's guidance."
+farmers-walk,wrist,caution,Holding heavy weights loads your wrists and grip. Start light.
+farmers-walk,lower_back,caution,Carrying heavy weights loads the spine. Stand tall and start light.
+farmers-walk,heart,caution,Heavy carries can raise blood pressure. Start light and keep breathing.
+farmers-walk,pregnancy,caution,Carrying heavy weights. Start light and stop if anything feels uncomfortable.
+farmers-walk,surgery,caution,Heavy carry. Follow your surgeon's guidance.
+farmers-walk,seated,avoid,Walking exercise.
+star-jump,knee,avoid,Jump landings put high load on the knees.
+star-jump,pregnancy,caution,"Jumping and landing. Later in pregnancy, marching on the spot may be more comfortable."
+star-jump,heart,caution,Raises your heart rate quickly. Warm up first and keep the pace comfortable.
+star-jump,surgery,caution,Jumping and landing. Follow your surgeon's guidance.
+star-jump,seated,avoid,Jumping exercise.
+walking-treadmill,seated,avoid,Walking exercise.
+jogging-treadmill,knee,caution,Running loads the knees. Walking or cycling may be easier.
+jogging-treadmill,pregnancy,caution,Running gets harder as pregnancy progresses. Walking or a bike may be more comfortable.
+jogging-treadmill,heart,caution,Raises your heart rate. Keep to a pace where you can still talk.
+jogging-treadmill,surgery,caution,Follow your surgeon's guidance before returning to running.
+jogging-treadmill,seated,avoid,Running exercise.
+recumbent-bike,heart,caution,Raises your heart rate. Keep to a pace where you can still talk.
+elliptical-trainer,heart,caution,Raises your heart rate. Keep to a pace where you can still talk.
+elliptical-trainer,seated,avoid,Standing exercise.
+rowing-stationary,lower_back,caution,Rowing repeats a forward bend. Keep your back tall and push with your legs.
+rowing-stationary,knee,caution,The start of each stroke bends the knees deeply. Shorten the slide if it hurts.
+rowing-stationary,heart,caution,Raises your heart rate. Keep to a pace where you can still talk.
+rowing-stationary,pregnancy,caution,Later in pregnancy your bump can get in the way of the stroke. A bike may be more comfortable.
+rowing-stationary,seated,avoid,Needs you to get down to a low sliding seat and push with your legs.
+trail-running-walking,knee,caution,Uneven ground and downhills load the knees. Flat walking may be easier.
+trail-running-walking,pregnancy,caution,Uneven ground needs balance. Flat paths may be more comfortable.
+trail-running-walking,heart,caution,Hills raise your heart rate. Keep to a pace where you can still talk.
+trail-running-walking,seated,avoid,Walking or running exercise.
+childs-pose,knee,caution,Kneeling with deeply bent knees. Put a cushion behind your knees or widen them.
+childs-pose,pregnancy,caution,Widen your knees to make room for your bump.
+childs-pose,seated,avoid,Kneeling floor stretch.
+cat-stretch,wrist,caution,Puts weight on bent wrists. Use your fists or forearms instead.
+cat-stretch,knee,caution,Kneeling puts pressure on the knees. Use a cushioned mat.
+cat-stretch,seated,avoid,Floor stretch on hands and knees.
+hamstring-stretch,pregnancy,caution,"Lying on your back. Later in pregnancy, a seated hamstring stretch may be more comfortable."
+hamstring-stretch,seated,avoid,Lying on the floor.
+kneeling-hip-flexor,knee,caution,Kneeling puts pressure on the back knee. Use a cushion.
+kneeling-hip-flexor,pregnancy,caution,Needs balance. Hold on to something steady.
+kneeling-hip-flexor,seated,avoid,Kneeling stretch.
+quad-stretch,knee,caution,Bending the knee fully can aggravate it. Stop where it feels comfortable.
+quad-stretch,seated,avoid,Lying on the floor.
+shoulder-stretch,shoulder,caution,Pull gently and stop if it pinches.
+dynamic-chest-stretch,shoulder,caution,Quick arm swings can aggravate the shoulder. Move slowly or hold the stretch instead.
+seated-calf-stretch,seated,avoid,Sitting on the floor.
+worlds-greatest-stretch,knee,caution,Deep lunge with the back knee close to the floor.
+worlds-greatest-stretch,pregnancy,caution,Deep lunge and twist. Hold on to support and keep the range comfortable.
+worlds-greatest-stretch,seated,avoid,Lunge position.
+calf-stretch-hands-against-wall,seated,avoid,Standing stretch.
+chair-lower-back-stretch,lower_back,caution,Bend forward gently and stop if it hurts.
+chair-lower-back-stretch,pregnancy,caution,Widen your knees to make room for your bump.
+chest-and-front-of-shoulder-stretch,shoulder,caution,Stretch gently and stop if it pinches.
+dumbbell-bench-press-with-neutral-grip,shoulder,caution,Lower the weights only as far as feels comfortable.
+dumbbell-bench-press-with-neutral-grip,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+dumbbell-bench-press-with-neutral-grip,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+dumbbell-bench-press-with-neutral-grip,surgery,caution,Loaded upper-body lift. Follow your surgeon's guidance.
+dumbbell-bench-press-with-neutral-grip,seated,avoid,Lying on a bench.
+dumbbell-incline-row,pregnancy,caution,Lying face down on an incline bench presses on your bump. A seated row may be more comfortable.
+dumbbell-incline-row,seated,avoid,Lying face down on a bench.
+leverage-chest-press,shoulder,caution,Press only as far as feels comfortable.
+leverage-chest-press,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+leverage-incline-chest-press,shoulder,caution,The incline angle puts more load on the front of the shoulder. Press only as far as feels comfortable.
+leverage-incline-chest-press,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+machine-bench-press,shoulder,caution,Press only as far as feels comfortable.
+machine-bench-press,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+machine-shoulder-military-press,shoulder,caution,Overhead pressing can aggravate the shoulder. Press only as high as feels comfortable.
+machine-shoulder-military-press,heart,caution,Overhead lifting can raise blood pressure. Use light weights and keep breathing.
+on-your-side-quad-stretch,knee,caution,Bending the knee fully can aggravate it. Stop where it feels comfortable.
+on-your-side-quad-stretch,seated,avoid,Lying on the floor.
+seated-bent-over-rear-delt-raise,lower_back,caution,Leaning forward loads the lower back. Keep the weights light.
+seated-floor-hamstring-stretch,lower_back,caution,Reach forward gently. Rounding hard can aggravate back pain.
+seated-floor-hamstring-stretch,seated,avoid,Sitting on the floor.
+seated-side-lateral-raise,shoulder,caution,Stop below shoulder height if it pinches.
+standing-elevated-quad-stretch,knee,caution,Bending the knee fully can aggravate it. Stop where it feels comfortable.
+standing-elevated-quad-stretch,pregnancy,caution,Needs balance. Hold on to something steady.
+standing-elevated-quad-stretch,seated,avoid,Standing stretch.
+triceps-pushdown-rope-attachment,seated,avoid,Standing exercise.

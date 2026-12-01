@@ -12,7 +12,7 @@ rejects notes containing "safe", "treats" or "cures").
 
 | File | One row per | Columns |
 | --- | --- | --- |
-| `tag-list.csv` | exercise we tag | `slug`, `batch` (1 to 4), `status` (`todo` / `draft` / `reviewed`), `pattern_override` (optional), `notes` |
+| `tag-list.csv` | exercise we tag | `slug`, `batch` (1 to 4; 5 = exercises tagged because they are swap targets), `status` (`todo` / `draft` / `reviewed`), `pattern_override` (optional), `notes` |
 | `contraindications.csv` | exercise × limitation that needs a warning | `slug`, `limitation`, `level` (`avoid` / `caution`), `note` (shown to the user) |
 | `alternatives.csv` | suggested swap | `slug`, `alternative_slug`, `reason`, `limitation` (optional) |
 
@@ -43,6 +43,10 @@ rejects notes containing "safe", "treats" or "cures").
 
 `no_equipment` means the swap needs nothing but the floor, a wall or a sturdy chair. Anything that
 needs a pull-up bar, band, ball or bench does not count.
+
+Every `alternative_slug` must itself be `draft` or `reviewed` in `tag-list.csv` (the loader checks
+this). Users with a limitation only see checked exercises, so an untagged swap would never appear.
+Don't offer a swap as "easier on" an area if the swap has its own caution for that area.
 
 ## Applying changes
 

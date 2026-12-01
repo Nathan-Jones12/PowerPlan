@@ -128,6 +128,13 @@ export async function seedTags(databaseUrl: string) {
         err('alternatives.csv', row, `reason must be one of ${[...REASONS].join(', ')}`);
       if (slug === alternative_slug)
         err('alternatives.csv', row, 'an exercise cannot be its own alternative');
+      // Users with a limitation only see checked exercises, so an untagged swap would never show.
+      if (altId && !tagged(alternative_slug))
+        err(
+          'alternatives.csv',
+          row,
+          `"${alternative_slug}" must be draft/reviewed in tag-list.csv (untagged swaps are hidden from users with limitations)`,
+        );
       const k = `${slug}|${alternative_slug}|${reason}`;
       if (altSeen.has(k))
         err('alternatives.csv', row, `duplicate alternative ${k} (one row per reason)`);
