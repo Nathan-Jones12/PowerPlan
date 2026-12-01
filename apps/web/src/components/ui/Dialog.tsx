@@ -31,9 +31,11 @@ export function Dialog({ open, onClose, title, children }: Props) {
       onClose={onClose}
       // A click on the backdrop lands on the <dialog> itself.
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-line bg-background p-0 text-foreground backdrop:bg-black/50"
+      // Only the body scrolls: the dialog itself must never overflow (its 1px border used to
+      // make it 2px too tall, which added a second scrollbar).
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-2xl border border-line bg-background p-0 text-foreground outline-none backdrop:bg-black/50"
     >
-      <div className="flex max-h-[90dvh] flex-col">
+      <div className="flex max-h-[calc(90dvh-2px)] flex-col">
         <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
           <h2 id={titleId} className="text-lg font-semibold">
             {title}
