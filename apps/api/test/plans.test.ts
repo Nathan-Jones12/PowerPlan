@@ -389,7 +389,7 @@ describe('check and activation', () => {
   type Check = {
     findings: { rule: string; severity: string; message: string; planExerciseId?: string }[];
     days: { dayId: string; minutes: number }[];
-    canActivate: boolean;
+    needsRiskAcknowledgement: boolean;
   };
 
   it("checks a plan against the user's limitations and session length", async () => {
@@ -399,7 +399,7 @@ describe('check and activation', () => {
     const res = await agent.get(`/api/plans/${plan.id}/check`);
     expect(res.status).toBe(200);
     const check = res.body as Check;
-    expect(check.canActivate).toBe(true);
+    expect(check.needsRiskAcknowledgement).toBe(false);
     // 3 × (40 s + 75 s) ≈ 6 minutes; the other two days are empty.
     expect(check.days.map((d) => d.minutes)).toEqual([6, 0, 0]);
     expect(check.findings).toContainEqual(
@@ -416,25 +416,38 @@ describe('check and activation', () => {
     expect(res.body.error).toMatch(/add some exercises/i);
   });
 
-  it("blocks activation until a doctor's OK is confirmed", async () => {
+  it("needs the health notice accepted while a doctor's OK is pending, and records it", async () => {
     const agent = await newUser({ limitations: ['pregnancy'] });
     const plan = await createPlan(agent, { template: 'full_body' });
     await addExercise(agent, plan.days[0].id, 'bodyweight-squat');
 
     const check = (await agent.get(`/api/plans/${plan.id}/check`)).body as Check;
-    expect(check.canActivate).toBe(false);
-    expect(check.findings[0]).toMatchObject({ rule: 'clearance', severity: 'block' });
-    const blocked = await agent.post(`/api/plans/${plan.id}/activate`);
-    expect(blocked.status).toBe(409);
-    expect(blocked.body.error).toContain('doctor');
+    expect(check.needsRiskAcknowledgement).toBe(true);
+    expect(check.findings[0]).toMatchObject({ rule: 'clearance', severity: 'doctor' });
+    const refused = await agent.post(`/api/plans/${plan.id}/activate`).send({});
+    expect(refused.status).toBe(409);
+    expect(refused.body.error).toContain('health notice');
 
+    const ok = await agent.post(`/api/plans/${plan.id}/activate`).send({ acknowledgeRisk: true });
+    expect(ok.status).toBe(200);
+    expect(ok.body.plan.isActive).toBe(true);
+    const { rows } = await pool.query('SELECT risk_acknowledged_at FROM plans WHERE id = $1', [
+      plan.id,
+    ]);
+    expect(rows[0].risk_acknowledged_at).toBeInstanceOf(Date);
+  });
+
+  it('needs no notice once the clearance is confirmed', async () => {
+    const agent = await newUser({ limitations: ['pregnancy'] });
     await agent
       .put('/api/profile/limitations')
       .send({ limitations: [{ id: limitations.pregnancy, clearanceConfirmed: true }] })
       .expect(200);
-    const ok = await agent.post(`/api/plans/${plan.id}/activate`);
-    expect(ok.status).toBe(200);
-    expect(ok.body.plan.isActive).toBe(true);
+    const plan = await createPlan(agent, { template: 'full_body' });
+    await addExercise(agent, plan.days[0].id, 'bodyweight-squat');
+    const check = (await agent.get(`/api/plans/${plan.id}/check`)).body as Check;
+    expect(check.needsRiskAcknowledgement).toBe(false);
+    expect((await agent.post(`/api/plans/${plan.id}/activate`)).status).toBe(200);
   });
 
   it('keeps one active plan at a time, and can deactivate', async () => {

@@ -2,17 +2,19 @@
  * The plan checker: one pure function per rule, in the roadmap's priority order. Each returns
  * findings; `checkPlan` runs them all. No database code, so each rule is unit-tested on its own.
  *
- * Severity: `block` stops the plan being activated, `warning` is worth fixing, `info` is a nudge.
+ * Severity: `doctor` means check with a doctor first (activating then needs the user to accept a
+ * risk notice), `warning` is worth fixing, `info` is a nudge. Nothing blocks activation outright.
  */
 import type { Contraindication } from './library.js';
 
-export type Severity = 'block' | 'warning' | 'info';
+export type Severity = 'doctor' | 'warning' | 'info';
 export type Rule =
   | 'session_time'
   | 'consecutive_days'
   | 'muscle_not_trained'
   | 'limitation'
   | 'clearance'
+  | 'readiness'
   | 'rep_range';
 
 export type Finding = {
@@ -47,6 +49,8 @@ export type CheckInput = {
   goalLabel: string;
   /** Names of the user's limitations still waiting for a doctor's OK. */
   clearancePending: string[];
+  /** Answered yes to a readiness (PAR-Q style) question. */
+  readinessFlagged: boolean;
 };
 
 /** Spec: each set takes about 40 seconds of work, plus its rest. */
@@ -180,16 +184,27 @@ export function checkLimitations(input: CheckInput): Finding[] {
   );
 }
 
-/** Rule 5: a limitation that needs a doctor's OK that hasn't been confirmed. Blocks activation. */
+/**
+ * Rule 5: a limitation that needs a doctor's OK that hasn't been confirmed, or a "yes" on the
+ * readiness questions. Neither blocks the plan: activating it asks the user to accept a risk
+ * notice first (see needsRiskAcknowledgement).
+ */
 export function checkClearance(input: CheckInput): Finding[] {
-  if (!input.clearancePending.length) return [];
-  return [
-    {
+  const findings: Finding[] = [];
+  if (input.clearancePending.length)
+    findings.push({
       rule: 'clearance',
-      severity: 'block',
-      message: `Please check with a doctor before starting (${input.clearancePending.join(', ')}). Once they say it is OK, confirm it in your profile to activate this plan.`,
-    },
-  ];
+      severity: 'doctor',
+      message: `Please check with a doctor before starting (${input.clearancePending.join(', ')}). Once they say it is OK, confirm it in your profile.`,
+    });
+  if (input.readinessFlagged)
+    findings.push({
+      rule: 'readiness',
+      severity: 'doctor',
+      message:
+        'You answered yes to at least one readiness question. Please check with a doctor before you start training.',
+    });
+  return findings;
 }
 
 /**
@@ -218,7 +233,7 @@ export function checkRepRanges(input: CheckInput): Finding[] {
   );
 }
 
-const ORDER: Severity[] = ['block', 'warning', 'info'];
+const ORDER: Severity[] = ['doctor', 'warning', 'info'];
 
 /** All rules, most serious first (rule order is kept within a severity). */
 export function checkPlan(input: CheckInput, goal: string) {
@@ -233,6 +248,7 @@ export function checkPlan(input: CheckInput, goal: string) {
   return {
     findings,
     days: input.days.map((d) => ({ dayId: d.id, minutes: dayMinutes(d) })),
-    canActivate: !findings.some((f) => f.severity === 'block'),
+    /** Activating needs the user to accept a risk notice that urges them to see a doctor. */
+    needsRiskAcknowledgement: findings.some((f) => f.severity === 'doctor'),
   };
 }

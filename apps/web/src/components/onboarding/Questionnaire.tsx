@@ -230,7 +230,7 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
     ],
     clearance: [
       'Check with your doctor',
-      'These conditions need a doctor’s OK before you start a plan.',
+      'We strongly recommend a doctor’s OK before you start a plan with these conditions.',
     ],
     readiness: [
       'Before you start',
@@ -437,8 +437,8 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
       {step === 'clearance' && (
         <div className="flex flex-col gap-4">
           <p className="text-sm">
-            You can finish setting up and start building a plan now, but you will need to confirm
-            this before you can make a plan active.
+            You can finish setting up and build a plan now. Until you confirm your doctor’s OK, we
+            will ask you to read a health notice before you start a plan.
           </p>
           <fieldset className="grid gap-3">
             <legend className="sr-only">Medical clearance</legend>

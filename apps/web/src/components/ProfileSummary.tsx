@@ -21,10 +21,11 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
       )}
       {profile.clearancePending.length > 0 && (
         <div role="status" className="rounded-xl border border-accent bg-accent/5 p-4 text-sm">
-          <p className="font-semibold">Doctor’s OK needed before you activate a plan</p>
+          <p className="font-semibold">Please check with a doctor before you start</p>
           <p className="mt-1">
-            For: {profile.clearancePending.join(', ')}. You can build a plan now. Once a doctor has
-            said it is OK for you to exercise, confirm it in{' '}
+            For: {profile.clearancePending.join(', ')}. You can build and start a plan, but we
+            strongly recommend talking to a doctor first. Once a doctor has said it is OK for you to
+            exercise, confirm it in{' '}
             <Link
               href="/onboarding"
               className="font-medium text-accent underline underline-offset-4"

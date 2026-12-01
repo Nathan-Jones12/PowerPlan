@@ -2,7 +2,7 @@ import type { CheckFinding, CheckSeverity, PlanCheck } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
 
 const STYLE: Record<CheckSeverity, { label: string; className: string }> = {
-  block: { label: 'Needed before you start', className: 'border-danger bg-danger/5' },
+  doctor: { label: 'Check with a doctor', className: 'border-danger bg-danger/5' },
   warning: { label: 'Worth fixing', className: 'border-accent bg-accent/5' },
   info: { label: 'Suggestion', className: 'border-line' },
 };
@@ -32,7 +32,7 @@ export function CheckPanel({
   onSwap,
 }: Props) {
   const findings = check?.findings ?? [];
-  const blocked = check !== null && !check.canActivate;
+  const seeDoctor = check?.needsRiskAcknowledgement ?? false;
 
   return (
     <section
@@ -52,7 +52,7 @@ export function CheckPanel({
           <Button
             className="h-10"
             busy={busy}
-            disabled={!check || blocked || !hasExercises}
+            disabled={!check || !hasExercises}
             aria-describedby="activate-hint"
             onClick={onActivate}
           >
@@ -66,8 +66,8 @@ export function CheckPanel({
           ? 'This is your active plan. Workouts follow it.'
           : !hasExercises
             ? 'Add some exercises, then activate the plan to start working out with it.'
-            : blocked
-              ? 'Sort out the item marked “Needed before you start” to activate this plan.'
+            : seeDoctor
+              ? 'Please talk to a doctor first. If you activate the plan now, we will show you a health notice to read and accept.'
               : 'Activating makes this the plan your workouts follow. Warnings don’t stop you, but have a look first.'}
       </p>
 

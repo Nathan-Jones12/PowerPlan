@@ -87,7 +87,7 @@ export async function loadProfile(userId: string, db: Queryable = pool) {
     ...rows[0],
     equipmentIds: equipment.rows.map((r) => r.id),
     limitations: limitations.rows,
-    // Plans can't be activated until this is empty (enforced from Day 9).
+    // While this isn't empty, activating a plan shows a health notice the user must accept.
     clearancePending: pendingClearance.map((l) => l.name),
   };
 }

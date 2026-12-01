@@ -380,6 +380,7 @@ async function runCheck(db: Queryable, planId: string, userId: string) {
       goalReps: reps?.min != null && reps.max != null ? { min: reps.min, max: reps.max } : null,
       goalLabel: plan.goalLabel,
       clearancePending: profile?.clearancePending ?? [],
+      readinessFlagged: profile?.readinessFlagged ?? false,
     },
     plan.goal,
   );
@@ -387,7 +388,10 @@ async function runCheck(db: Queryable, planId: string, userId: string) {
   return { ...result, exerciseCount };
 }
 
-/** Warnings for the builder's panel: `{ findings, days: [{ dayId, minutes }], canActivate }`. */
+/**
+ * Warnings for the builder's panel:
+ * `{ findings, days: [{ dayId, minutes }], needsRiskAcknowledgement }`.
+ */
 plansRouter.get('/:id/check', async (req, res) => {
   const planId = idParam(req);
   const { rows } = await query<Owned>(
@@ -399,22 +403,28 @@ plansRouter.get('/:id/check', async (req, res) => {
   res.json(check);
 });
 
+const ActivateBody = z.object({ acknowledgeRisk: z.boolean().optional() });
+
 /**
- * Makes this the user's one active plan (the one workout mode uses). Refused while a doctor's
- * OK is pending, or while the plan has no exercises. Other findings don't block activation.
+ * Makes this the user's one active plan (the one workout mode uses). Refused for an empty plan.
+ * If the checker says to see a doctor (clearance pending, or a readiness "yes"), the user must
+ * have accepted the risk notice: `{ acknowledgeRisk: true }`. When they do, the time is stored.
  */
 plansRouter.post('/:id/activate', async (req, res) => {
   const planId = idParam(req);
+  const { acknowledgeRisk } = ActivateBody.parse(req.body ?? {});
   const plan = await withTransaction(async (db) => {
     await lockPlan(db, planId, req.userId!);
     const check = await runCheck(db, planId, req.userId!);
     if (!check.exerciseCount) throw new HttpError(409, 'Add some exercises before activating');
-    const blocker = check.findings.find((f) => f.severity === 'block');
-    if (blocker) throw new HttpError(409, blocker.message);
+    if (check.needsRiskAcknowledgement && !acknowledgeRisk)
+      throw new HttpError(409, 'Please read and accept the health notice before activating');
     await db.query('UPDATE plans SET is_active = (id = $1) WHERE user_id = $2', [
       planId,
       req.userId,
     ]);
+    if (check.needsRiskAcknowledgement)
+      await db.query('UPDATE plans SET risk_acknowledged_at = now() WHERE id = $1', [planId]);
     return loadPlan(db, planId, req.userId!);
   });
   res.json({ plan });

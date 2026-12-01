@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { FormError } from '@/components/ui/FormError';
 import { CheckPanel } from './CheckPanel';
+import { HealthNotice } from './HealthNotice';
 import { ExercisePicker } from './ExercisePicker';
 import { ExerciseRow } from './ExerciseRow';
 import { SwapPicker } from './SwapPicker';
@@ -94,6 +95,7 @@ export function PlanEditor() {
   const [check, setCheck] = useState<PlanCheck | null>(null);
   const [checkedPlan, setCheckedPlan] = useState<Plan | null>(null);
   const [activating, setActivating] = useState(false);
+  const [riskOpen, setRiskOpen] = useState(false);
 
   // Edits run one after another, so a quick "move, move, rename" can't arrive out of order.
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -198,13 +200,21 @@ export function PlanEditor() {
   const hasExercises = days.some((d) => d.exercises.length > 0);
   const minutes = new Map(check?.days.map((d) => [d.dayId, d.minutes]));
 
-  async function setActive(active: boolean) {
+  async function setActive(active: boolean, acknowledgeRisk = false) {
     setActivating(true);
-    await change(
-      () => post(`${planUrl}/${active ? 'activate' : 'deactivate'}`),
+    const ok = await change(
+      () =>
+        active ? post(`${planUrl}/activate`, { acknowledgeRisk }) : post(`${planUrl}/deactivate`),
       active ? 'Plan activated' : 'Plan is no longer active',
     );
     setActivating(false);
+    return ok;
+  }
+
+  /** With a doctor-related finding, the health notice comes first; it activates on OK. */
+  function activate() {
+    if (check?.needsRiskAcknowledgement) setRiskOpen(true);
+    else void setActive(true);
   }
 
   /** "See swaps" on a limitation warning opens the swap dialog for that exercise. */
@@ -304,7 +314,7 @@ export function PlanEditor() {
           isActive={plan.isActive}
           hasExercises={hasExercises}
           busy={activating}
-          onActivate={() => void setActive(true)}
+          onActivate={activate}
           onDeactivate={() => void setActive(false)}
           onSwap={swapFor}
         />
@@ -469,6 +479,19 @@ export function PlanEditor() {
           {days.length >= MAX_DAYS ? `Up to ${MAX_DAYS} days` : 'Add day'}
         </Button>
       </main>
+
+      <Dialog open={riskOpen} onClose={() => setRiskOpen(false)} title="Before you start">
+        <HealthNotice
+          reasons={(check?.findings ?? []).filter((f) => f.severity === 'doctor')}
+          busy={activating}
+          onCancel={() => setRiskOpen(false)}
+          onAccept={async () => {
+            // Close either way: a failure shows its message on the page.
+            await setActive(true, true);
+            setRiskOpen(false);
+          }}
+        />
+      </Dialog>
 
       <Dialog
         open={dialog?.kind === 'add'}

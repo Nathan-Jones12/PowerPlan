@@ -43,6 +43,7 @@ function input(days: CheckDay[], over: Partial<CheckInput> = {}): CheckInput {
     goalReps: { min: 8, max: 12 },
     goalLabel: 'Build muscle',
     clearancePending: [],
+    readinessFlagged: false,
     ...over,
   };
 }
@@ -182,11 +183,17 @@ describe('limitations (rule 4)', () => {
 });
 
 describe('clearance (rule 5)', () => {
-  it("blocks while a doctor's OK is pending", () => {
+  it('says to see a doctor while an OK is pending', () => {
     const findings = checkClearance(input([], { clearancePending: ['Pregnancy'] }));
-    expect(findings).toEqual([expect.objectContaining({ severity: 'block' })]);
+    expect(findings).toEqual([expect.objectContaining({ rule: 'clearance', severity: 'doctor' })]);
     expect(findings[0].message).toContain('Pregnancy');
     expect(checkClearance(input([]))).toEqual([]);
+  });
+
+  it('says to see a doctor after a readiness "yes"', () => {
+    expect(checkClearance(input([], { readinessFlagged: true }))).toEqual([
+      expect.objectContaining({ rule: 'readiness', severity: 'doctor' }),
+    ]);
   });
 });
 
@@ -208,7 +215,7 @@ describe('rep ranges (rule 6)', () => {
 });
 
 describe('checkPlan', () => {
-  it('sorts by severity, gives minutes per day and says whether it can be activated', () => {
+  it('sorts by severity, gives minutes per day and says when a risk notice is needed', () => {
     const squat = ex({
       warnings: [
         { limitation: 'knee', limitationName: 'Knee pain', level: 'caution', note: 'Careful.' },
@@ -218,12 +225,12 @@ describe('checkPlan', () => {
       input([day('A', [squat])], { clearancePending: ['Pregnancy'] }),
       'build_muscle',
     );
-    expect(result.findings.map((f) => f.severity)).toEqual(['block', 'warning', 'info']);
+    expect(result.findings.map((f) => f.severity)).toEqual(['doctor', 'warning', 'info']);
     expect(result.days).toEqual([{ dayId: 'A', minutes: 5 }]);
-    expect(result.canActivate).toBe(false);
+    expect(result.needsRiskAcknowledgement).toBe(true);
     expect(checkPlan(input([day('A', balanced())]), 'general')).toMatchObject({
       findings: [],
-      canActivate: true,
+      needsRiskAcknowledgement: false,
     });
   });
 });
