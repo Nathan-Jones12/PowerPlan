@@ -4,8 +4,9 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "src/index.ts",
-      "installCommand": "cd ../.. && npm ci"
+      "entrypoint": "dist/index.mjs",
+      "installCommand": "cd ../.. && npm ci",
+      "buildCommand": "npm run build:vercel"
     },
     "web": {
       "root": "apps/web",

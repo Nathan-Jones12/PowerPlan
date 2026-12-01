@@ -53,10 +53,10 @@ never edit a migration that has already been applied in production.
 Web and API deploy together as **one Vercel project with two services** (see `vercel.json`), so
 the site and the API share one domain and the session cookie stays first-party:
 
-| Service                               | Root       | Public path                              |
-| ------------------------------------- | ---------- | ---------------------------------------- |
-| `web` (Next.js)                       | `apps/web` | `/*`                                     |
-| `api` (Express, entry `src/index.ts`) | `apps/api` | `/api/*` (path passed through unchanged) |
+| Service                                                     | Root       | Public path                              |
+| ----------------------------------------------------------- | ---------- | ---------------------------------------- |
+| `web` (Next.js)                                             | `apps/web` | `/*`                                     |
+| `api` (Express, `src/index.ts` bundled to `dist/index.mjs`) | `apps/api` | `/api/*` (path passed through unchanged) |
 
 There are no service bindings: the browser calls `/api` directly and the web app never calls the
 API from server code. In the Vercel project, leave the Root Directory as the repo root.
