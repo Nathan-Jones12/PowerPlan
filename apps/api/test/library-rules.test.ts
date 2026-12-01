@@ -145,9 +145,43 @@ describe('rankAlternatives', () => {
     expect(noKnee[0].score).toBe(3);
     const painFlag = rankAlternatives(source, [tagged], user(), {
       tagged: tags,
-      focusLimitations: new Set(['knee']),
+      soreArea: 'knee',
     });
     expect(painFlag[0].score).toBe(5);
+  });
+
+  it('in the "this hurt" flow, ranks a caution for the sore area below a swap tagged for it', () => {
+    const kneeCaution = [{ limitation: 'knee', level: 'caution' as const, note: 'Deep bend.' }];
+    // same pattern +3, same primary +2, glutes + hamstrings +2, easier +1 = 8
+    const squat = ex({
+      secondaryMuscles: ['glutes', 'hamstrings'],
+      contraindications: kneeCaution,
+    });
+    // tagged +3, for the knee +2, easier +1 = 6
+    const bridge = ex({ movementPattern: 'hinge', primaryMuscle: 'glutes' });
+    const tagged = [
+      { alternativeId: bridge.id, reason: 'joint_friendly' as const, limitation: 'knee' },
+    ];
+
+    const browsing = rankAlternatives(source, [squat, bridge], user(), { tagged });
+    expect(browsing.map((r) => [r.id, r.score])).toEqual([
+      [squat.id, 8],
+      [bridge.id, 4], // no knee in the profile, so no +2
+    ]);
+
+    const hurt = rankAlternatives(source, [squat, bridge], user(), { tagged, soreArea: 'knee' });
+    expect(hurt.map((r) => [r.id, r.score])).toEqual([
+      [bridge.id, 6],
+      [squat.id, 8 - 5],
+    ]);
+  });
+
+  it('applies the sore-area penalty only to cautions for that area', () => {
+    const wristCaution = ex({
+      contraindications: [{ limitation: 'wrist', level: 'caution', note: 'x' }],
+    });
+    const [r] = rankAlternatives(source, [wristCaution], user(), { tagged: [], soreArea: 'knee' });
+    expect(r.score).toBe(3 + 2 + 1);
   });
 
   it('takes 2 off exercises already in the same day', () => {

@@ -82,12 +82,17 @@ export type RankOptions = {
   /** Only consider swaps hand-tagged with this reason. */
   reason?: SwapReason;
   /**
-   * Limitations that earn the +2 bonus. Defaults to the user's limitations; the "this hurt"
-   * flow passes just the sore area.
+   * The "this hurt" flow: the area that just hurt (a limitation key). Only this area earns the
+   * +2 bonus, and swaps with a caution for it lose 5 points (our addition to the spec), so a
+   * swap tagged as easier on that area (at least +5) ranks above one that may aggravate it.
+   * Without it, the bonus applies to all of the user's limitations and there is no penalty.
    */
-  focusLimitations?: ReadonlySet<string>;
+  soreArea?: string;
   limit?: number;
 };
+
+/** Penalty in the "this hurt" flow for a swap with a caution for the sore area. */
+export const SORE_AREA_CAUTION_PENALTY = 5;
 
 export type RankedAlternative = {
   id: number;
@@ -102,6 +107,7 @@ export type RankedAlternative = {
  * +3 hand-tagged for this exercise (+2 more if tagged for one of the focus limitations),
  * +3 same movement pattern, +2 same primary muscle, +1 per shared secondary muscle,
  * +1 if difficulty is equal or lower, −2 if already in the same day. Top five.
+ * In the "this hurt" flow, −5 if it has a caution for the sore area (see RankOptions.soreArea).
  *
  * To keep suggestions sensible, an untagged candidate must share the category and either the
  * movement pattern or the primary muscle (otherwise "+1 for easier" alone would let any
@@ -113,7 +119,7 @@ export function rankAlternatives(
   user: UserContext,
   options: RankOptions,
 ): RankedAlternative[] {
-  const focus = options.focusLimitations ?? user.limitations;
+  const focus = options.soreArea ? new Set([options.soreArea]) : user.limitations;
   const tagsById = new Map<number, TaggedSwap[]>();
   for (const t of options.tagged) {
     if (options.reason && t.reason !== options.reason) continue;
@@ -144,6 +150,8 @@ export function rankAlternatives(
     score += c.secondaryMuscles.filter((m) => sourceSecondary.has(m)).length;
     if (c.difficulty <= source.difficulty) score += 1;
     if (options.sameDay?.has(c.id)) score -= 2;
+    if (options.soreArea && c.contraindications.some((w) => w.limitation === options.soreArea))
+      score -= SORE_AREA_CAUTION_PENALTY;
 
     ranked.push({
       id: c.id,

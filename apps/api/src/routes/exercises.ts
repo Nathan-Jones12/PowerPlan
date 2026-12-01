@@ -201,7 +201,7 @@ exercisesRouter.get('/:idOrSlug/alternatives', async (req, res) => {
     tagged: lib.swaps.get(source.id) ?? [],
     sameDay,
     reason: params.reason,
-    focusLimitations: params.limitation ? new Set([params.limitation]) : undefined,
+    soreArea: params.limitation,
   });
 
   res.json({

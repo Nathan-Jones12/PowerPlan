@@ -259,6 +259,10 @@ describe('GET /api/exercises/:idOrSlug/alternatives', () => {
     const bridge = (r: request.Response) =>
       r.body.alternatives.find((a: Alt) => a.slug === 'butt-lift-bridge');
     expect(bridge(hurt).score).toBe((bridge(plain)?.score ?? bridge(hurt).score - 2) + 2);
+    // The swap tagged as easier on knees now beats squats that carry a knee caution.
+    expect(hurt.body.alternatives[0].slug).toBe('butt-lift-bridge');
+    const squat = hurt.body.alternatives.find((a: Alt) => a.slug === 'bodyweight-squat');
+    expect(squat?.score ?? 6).toBe(11 - 5);
     // With a sore knee, unchecked exercises drop out.
     expect(hurt.body.alternatives.every((a: Alt) => a.checked)).toBe(true);
     expect(
