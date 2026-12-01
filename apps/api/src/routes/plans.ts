@@ -23,7 +23,7 @@ import {
   type GoalTemplate,
   type Prescription,
 } from '../rules/plans.js';
-import { checkPlan } from '../rules/checker.js';
+import { checkPlan, PAIN_WINDOW_DAYS } from '../rules/checker.js';
 import { GOALS, GOAL_LABELS, type Goal } from './reference.js';
 import { loadProfile } from './profile.js';
 
@@ -203,7 +203,7 @@ function findExercise(lib: Library, id: number) {
 }
 
 /** The whole plan: days in order, each with its exercises as library cards plus this user's fit. */
-async function loadPlan(db: Queryable, planId: string, userId: string) {
+export async function loadPlan(db: Queryable, planId: string, userId: string) {
   const { rows: plans } = await db.query<{
     id: string;
     name: string;
@@ -356,6 +356,13 @@ async function runCheck(db: Queryable, planId: string, userId: string) {
     [plan.goal],
   );
   const reps = rows[0];
+  const pain = await db.query<{ exerciseId: number; reports: number }>(
+    `SELECT l.exercise_id AS "exerciseId", count(*)::int AS reports
+     FROM set_logs l JOIN workout_sessions s ON s.id = l.session_id
+     WHERE s.user_id = $1 AND l.pain_flag AND s.started_at > now() - make_interval(days => $2)
+     GROUP BY l.exercise_id`,
+    [userId, PAIN_WINDOW_DAYS],
+  );
   const result = checkPlan(
     {
       days: plan.days.map((d) => ({
@@ -363,6 +370,7 @@ async function runCheck(db: Queryable, planId: string, userId: string) {
         name: d.name,
         exercises: d.exercises.map((e) => ({
           id: e.id,
+          exerciseId: e.exercise.id,
           name: e.exercise.name,
           category: e.exercise.category,
           primaryMuscle: e.exercise.primaryMuscle,
@@ -381,6 +389,7 @@ async function runCheck(db: Queryable, planId: string, userId: string) {
       goalLabel: plan.goalLabel,
       clearancePending: profile?.clearancePending ?? [],
       readinessFlagged: profile?.readinessFlagged ?? false,
+      painReports: new Map(pain.rows.map((r) => [r.exerciseId, r.reports])),
     },
     plan.goal,
   );

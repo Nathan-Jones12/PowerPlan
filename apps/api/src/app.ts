@@ -12,6 +12,7 @@ import { meRouter } from './routes/me.js';
 import { profileRouter } from './routes/profile.js';
 import { exercisesRouter } from './routes/exercises.js';
 import { referenceRouter } from './routes/reference.js';
+import { sessionsRouter } from './routes/sessions.js';
 import { planDaysRouter, planExercisesRouter, plansRouter } from './routes/plans.js';
 
 export type AppOptions = { rateLimits?: Partial<RateLimits> };
@@ -36,6 +37,7 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/plans', plansRouter);
   app.use('/api/plan-days', planDaysRouter);
   app.use('/api/plan-exercises', planExercisesRouter);
+  app.use('/api/sessions', sessionsRouter);
   app.use('/api', referenceRouter); // /api/goals, /api/equipment, /api/limitations
 
   app.use(notFound);

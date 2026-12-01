@@ -4,6 +4,7 @@ import {
   checkConsecutiveDays,
   checkLimitations,
   checkMusclesTrained,
+  checkPainReports,
   checkPlan,
   checkRepRanges,
   checkSessionTime,
@@ -18,6 +19,7 @@ let n = 0;
 function ex(over: Partial<CheckExercise> = {}): CheckExercise {
   return {
     id: `e${++n}`,
+    exerciseId: n,
     name: 'Squat',
     category: 'strength',
     primaryMuscle: 'quadriceps',
@@ -44,6 +46,7 @@ function input(days: CheckDay[], over: Partial<CheckInput> = {}): CheckInput {
     goalLabel: 'Build muscle',
     clearancePending: [],
     readinessFlagged: false,
+    painReports: new Map(),
     ...over,
   };
 }
@@ -232,5 +235,21 @@ describe('checkPlan', () => {
       findings: [],
       needsRiskAcknowledgement: false,
     });
+  });
+});
+
+describe('pain reports (rule 7)', () => {
+  it('suggests a swap after 2 reports in the window, not 1', () => {
+    const squat = ex({ name: 'Squat' });
+    const row = ex({ name: 'Row' });
+    const painReports = new Map([
+      [squat.exerciseId, 2],
+      [row.exerciseId, 1],
+    ]);
+    const findings = checkPainReports(input([day('A', [squat, row])], { painReports }));
+    expect(findings).toEqual([
+      expect.objectContaining({ rule: 'pain', planExerciseId: squat.id, severity: 'warning' }),
+    ]);
+    expect(findings[0].message).toContain('hurt 2 times in the last 14 days');
   });
 });

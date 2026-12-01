@@ -15,7 +15,8 @@ export type Rule =
   | 'limitation'
   | 'clearance'
   | 'readiness'
-  | 'rep_range';
+  | 'rep_range'
+  | 'pain';
 
 export type Finding = {
   rule: Rule;
@@ -27,6 +28,8 @@ export type Finding = {
 
 export type CheckExercise = {
   id: string;
+  /** The library exercise (pain reports are per exercise, not per plan slot). */
+  exerciseId: number;
   name: string;
   category: string;
   primaryMuscle: string;
@@ -51,6 +54,8 @@ export type CheckInput = {
   clearancePending: string[];
   /** Answered yes to a readiness (PAR-Q style) question. */
   readinessFlagged: boolean;
+  /** "This hurt" reports in the last PAIN_WINDOW_DAYS days, by library exercise id. */
+  painReports: ReadonlyMap<number, number>;
 };
 
 /** Spec: each set takes about 40 seconds of work, plus its rest. */
@@ -233,6 +238,33 @@ export function checkRepRanges(input: CheckInput): Finding[] {
   );
 }
 
+/** Rule 7 looks back this many days. */
+export const PAIN_WINDOW_DAYS = 14;
+/** Reports of pain on one exercise in that window before suggesting a swap. */
+export const PAIN_REPORTS_FOR_SWAP = 2;
+
+/**
+ * Rule 7: the user pressed "this hurt" on an exercise at least twice in the last two weeks.
+ * One finding per plan slot, with a swap suggested.
+ */
+export function checkPainReports(input: CheckInput): Finding[] {
+  return input.days.flatMap((day) =>
+    day.exercises.flatMap((e) => {
+      const reports = input.painReports.get(e.exerciseId) ?? 0;
+      if (reports < PAIN_REPORTS_FOR_SWAP) return [];
+      return [
+        {
+          rule: 'pain' as const,
+          severity: 'warning' as const,
+          dayId: day.id,
+          planExerciseId: e.id,
+          message: `${e.name} (${day.name}) hurt ${reports} times in the last ${PAIN_WINDOW_DAYS} days. Try a swap, and stop any exercise that causes pain.`,
+        },
+      ];
+    }),
+  );
+}
+
 const ORDER: Severity[] = ['doctor', 'warning', 'info'];
 
 /** All rules, most serious first (rule order is kept within a severity). */
@@ -244,6 +276,7 @@ export function checkPlan(input: CheckInput, goal: string) {
     ...checkLimitations(input),
     ...checkClearance(input),
     ...checkRepRanges(input),
+    ...checkPainReports(input),
   ].sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity));
   return {
     findings,
