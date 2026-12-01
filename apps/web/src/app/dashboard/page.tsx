@@ -27,13 +27,20 @@ export default function DashboardPage() {
             {me.me.profile ? (
               <>
                 <ProfileSummary profile={me.me.profile} />
-                <Link
-                  href="/library"
-                  className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Browse exercises for you
-                </Link>
-                <p className="text-muted">Your plans will show up here.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/plans"
+                    className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Your plans
+                  </Link>
+                  <Link
+                    href="/library"
+                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Browse exercises for you
+                  </Link>
+                </div>
               </>
             ) : (
               <section className="rounded-xl border border-line p-6">

@@ -32,6 +32,9 @@ export function AppHeader() {
           PowerPlan
         </Link>
         <div className="flex items-center gap-4 text-sm">
+          <Link href="/plans" className="text-muted hover:text-foreground">
+            Plans
+          </Link>
           <Link href="/library" className="text-muted hover:text-foreground">
             Library
           </Link>

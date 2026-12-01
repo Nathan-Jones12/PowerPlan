@@ -138,3 +138,46 @@ export type Alternative = ExerciseCard & {
   score: number;
   tags: { reason: SwapReason; limitation: string | null; limitationName: string | null }[];
 };
+
+export const patch = <T>(path: string, data: unknown) =>
+  api<T>(path, { method: 'PATCH', body: JSON.stringify(data) });
+
+export const del = <T>(path: string) => api<T>(path, { method: 'DELETE' });
+
+export type PlanTemplate = 'blank' | 'full_body' | 'upper_lower' | 'ppl';
+export type PlanSummary = {
+  id: string;
+  name: string;
+  goal: GoalKey;
+  goalLabel: string;
+  isActive: boolean;
+  createdAt: string;
+  dayCount: number;
+  exerciseCount: number;
+};
+export type Prescription = {
+  sets: number;
+  repsMin: number | null;
+  repsMax: number | null;
+  durationSecondsMin: number | null;
+  durationSecondsMax: number | null;
+  restSeconds: number;
+  notes: string | null;
+};
+export type PlanExercise = Prescription & {
+  id: string;
+  position: number;
+  exercise: ExerciseCard;
+  /** Whether "For me" would show it; null before the questionnaire. */
+  fit: Fit | null;
+};
+export type PlanDay = { id: string; dayIndex: number; name: string; exercises: PlanExercise[] };
+export type Plan = {
+  id: string;
+  name: string;
+  goal: GoalKey;
+  goalLabel: string;
+  isActive: boolean;
+  createdAt: string;
+  days: PlanDay[];
+};
