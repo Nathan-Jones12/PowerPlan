@@ -16,7 +16,8 @@ export type Rule =
   | 'clearance'
   | 'readiness'
   | 'rep_range'
-  | 'pain';
+  | 'pain'
+  | 'empty_day';
 
 export type Finding = {
   rule: Rule;
@@ -238,6 +239,22 @@ export function checkRepRanges(input: CheckInput): Finding[] {
   );
 }
 
+/**
+ * Rule 8: a day with no exercises can't be started in workout mode. Skipped for a plan with no
+ * exercises at all (nothing has been built yet).
+ */
+export function checkEmptyDays(input: CheckInput): Finding[] {
+  if (!input.days.some((d) => d.exercises.length)) return [];
+  return input.days
+    .filter((d) => d.exercises.length === 0)
+    .map((d) => ({
+      rule: 'empty_day' as const,
+      severity: 'warning' as const,
+      dayId: d.id,
+      message: `${d.name} has no exercises yet, so you can't start it as a workout. Add some or delete the day.`,
+    }));
+}
+
 /** Rule 7 looks back this many days. */
 export const PAIN_WINDOW_DAYS = 14;
 /** Reports of pain on one exercise in that window before suggesting a swap. */
@@ -277,6 +294,7 @@ export function checkPlan(input: CheckInput, goal: string) {
     ...checkClearance(input),
     ...checkRepRanges(input),
     ...checkPainReports(input),
+    ...checkEmptyDays(input),
   ].sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity));
   return {
     findings,

@@ -25,12 +25,19 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
   month: 'short',
 });
 
-/** The day after the one trained last time (wrapping round), or the first day. */
+/**
+ * The first day with exercises after the one trained last time (wrapping round), or the first
+ * day with exercises. Empty days are skipped: they can't be started.
+ */
 function suggestedDay(plan: Plan, sessions: SessionSummary[]) {
+  const n = plan.days.length;
   const last = sessions.find((s) => s.endedAt && plan.days.some((d) => d.id === s.planDayId));
-  if (!last) return plan.days[0]?.id;
-  const i = plan.days.findIndex((d) => d.id === last.planDayId);
-  return plan.days[(i + 1) % plan.days.length]?.id;
+  const from = last ? plan.days.findIndex((d) => d.id === last.planDayId) + 1 : 0;
+  for (let k = 0; k < n; k++) {
+    const day = plan.days[(from + k) % n];
+    if (day.exercises.length) return day.id;
+  }
+  return undefined;
 }
 
 export default function WorkoutPage() {
@@ -157,15 +164,25 @@ export default function WorkoutPage() {
                         : 'No exercises yet'}
                     </p>
                   </div>
-                  <Button
-                    variant={d.id === suggested ? 'primary' : 'secondary'}
-                    busy={starting === d.id}
-                    disabled={starting !== null || d.exercises.length === 0}
-                    onClick={() => start(d.id)}
-                    aria-label={`Start ${d.name}`}
-                  >
-                    Start
-                  </Button>
+                  {d.exercises.length === 0 ? (
+                    <Link
+                      href={`/plans/${plan.id}`}
+                      aria-label={`Add exercises to ${d.name}`}
+                      className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      Add exercises
+                    </Link>
+                  ) : (
+                    <Button
+                      variant={d.id === suggested ? 'primary' : 'secondary'}
+                      busy={starting === d.id}
+                      disabled={starting !== null}
+                      onClick={() => start(d.id)}
+                      aria-label={`Start ${d.name}`}
+                    >
+                      Start
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>

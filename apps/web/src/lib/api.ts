@@ -192,7 +192,8 @@ export type CheckFinding = {
     | 'clearance'
     | 'readiness'
     | 'rep_range'
-    | 'pain';
+    | 'pain'
+    | 'empty_day';
   severity: CheckSeverity;
   message: string;
   dayId?: string;

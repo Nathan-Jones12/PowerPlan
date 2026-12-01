@@ -406,6 +406,8 @@ describe('check and activation', () => {
       expect.objectContaining({ rule: 'limitation', planExerciseId: item.id }),
     );
     expect(check.findings).toContainEqual(expect.objectContaining({ rule: 'muscle_not_trained' }));
+    // Full body B and C are still empty.
+    expect(check.findings.filter((f) => f.rule === 'empty_day')).toHaveLength(2);
   });
 
   it('refuses to activate an empty plan', async () => {

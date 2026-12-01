@@ -213,6 +213,14 @@ export function PlanEditor() {
 
   /** With a doctor-related finding, the health notice comes first; it activates on OK. */
   function activate() {
+    const empty = days.filter((d) => d.exercises.length === 0).map((d) => d.name);
+    if (
+      empty.length &&
+      !window.confirm(
+        `${empty.join(', ')} ${empty.length === 1 ? 'has' : 'have'} no exercises yet, so ${empty.length === 1 ? 'it' : 'they'} can’t be started as a workout. Activate the plan anyway?`,
+      )
+    )
+      return;
     if (check?.needsRiskAcknowledgement) setRiskOpen(true);
     else void setActive(true);
   }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   checkClearance,
   checkConsecutiveDays,
+  checkEmptyDays,
   checkLimitations,
   checkMusclesTrained,
   checkPainReports,
@@ -251,5 +252,20 @@ describe('pain reports (rule 7)', () => {
       expect.objectContaining({ rule: 'pain', planExerciseId: squat.id, severity: 'warning' }),
     ]);
     expect(findings[0].message).toContain('hurt 2 times in the last 14 days');
+  });
+});
+
+describe('empty days (rule 8)', () => {
+  it('warns about each day without exercises once the plan has some', () => {
+    const findings = checkEmptyDays(input([day('A', [ex()]), day('B', []), day('C', [])]));
+    expect(findings.map((f) => [f.rule, f.dayId, f.severity])).toEqual([
+      ['empty_day', 'B', 'warning'],
+      ['empty_day', 'C', 'warning'],
+    ]);
+    expect(findings[0].message).toContain('B has no exercises yet');
+  });
+
+  it('is quiet for a plan with nothing in it yet', () => {
+    expect(checkEmptyDays(input([day('A', []), day('B', [])]))).toEqual([]);
   });
 });
