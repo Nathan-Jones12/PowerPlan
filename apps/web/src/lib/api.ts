@@ -191,7 +191,8 @@ export type CheckFinding = {
     | 'limitation'
     | 'clearance'
     | 'readiness'
-    | 'rep_range';
+    | 'rep_range'
+    | 'pain';
   severity: CheckSeverity;
   message: string;
   dayId?: string;
@@ -202,4 +203,39 @@ export type PlanCheck = {
   days: { dayId: string; minutes: number }[];
   /** Activating first shows the health notice (doctor's OK pending or a readiness "yes"). */
   needsRiskAcknowledgement: boolean;
+};
+
+export type WorkoutSession = {
+  id: string;
+  planDayId: string | null;
+  startedAt: string;
+  endedAt: string | null;
+  effortRating: number | null;
+  notes: string | null;
+};
+export type SetLog = {
+  id: string;
+  exerciseId: number;
+  setNumber: number;
+  reps: number | null;
+  /** Always kg on the wire; shown in the user's units. */
+  weightKg: number | null;
+  durationSeconds: number | null;
+  painFlag: boolean;
+};
+export type SessionDetail = {
+  session: WorkoutSession;
+  sets: SetLog[];
+  day: (PlanDay & { planId: string; planName: string }) | null;
+};
+export type SessionSummary = {
+  id: string;
+  planDayId: string | null;
+  dayName: string | null;
+  planName: string | null;
+  startedAt: string;
+  endedAt: string | null;
+  effortRating: number | null;
+  setCount: number;
+  painCount: number;
 };

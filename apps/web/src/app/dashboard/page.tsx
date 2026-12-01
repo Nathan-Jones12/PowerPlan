@@ -29,8 +29,14 @@ export default function DashboardPage() {
                 <ProfileSummary profile={me.me.profile} />
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href="/plans"
+                    href="/workout"
                     className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Start a workout
+                  </Link>
+                  <Link
+                    href="/plans"
+                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Your plans
                   </Link>
