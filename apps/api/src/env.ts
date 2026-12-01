@@ -6,9 +6,10 @@ const EnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
-  // Comma-separated list, e.g. "https://powerplan.vercel.app,http://localhost:3000"
+  // Extra allowed origins, comma-separated. Same-domain requests (Vercel production and previews)
+  // are always allowed, so this is only needed for local dev or a separate frontend domain.
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
-  // Proxy hops in front of the API (Render = 1; Vercel rewrite + Render = 2). Used for req.ip.
+  // Proxy hops in front of the API (Vercel's edge = 1). Used for req.ip in login rate limits.
   TRUST_PROXY: z.coerce.number().int().min(0).default(1),
   SESSION_DAYS: z.coerce.number().int().min(1).max(30).default(7),
 });

@@ -1,0 +1,41 @@
+name: Migrate production database
+
+# Runs after CI passes on main (and on demand). Applies new migrations and re-seeds the
+# exercise library + limitation tags, which keeps Neon in sync with db/tags/*.csv.
+# Requires the repository secret PRODUCTION_DATABASE_URL (Neon pooled connection string).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # For workflow_run, check out the exact commit that passed CI.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check the secret is set
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Add the PRODUCTION_DATABASE_URL secret (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run migrate -w db
+      - run: npm run seed -w db

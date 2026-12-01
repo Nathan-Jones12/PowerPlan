@@ -206,3 +206,24 @@ describe('origin check', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('origin check on a shared domain (Vercel, previews)', () => {
+  it('allows same-origin requests even when the origin is not in CORS_ORIGIN', async () => {
+    const { email } = await register();
+    const res = await request(app)
+      .post('/api/auth/login')
+      .set('Host', 'powerplan-git-feature-x.vercel.app')
+      .set('Origin', 'https://powerplan-git-feature-x.vercel.app')
+      .send({ email, password: PASSWORD });
+    expect(res.status).toBe(200);
+  });
+
+  it('still blocks a different host', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .set('Host', 'powerplan.vercel.app')
+      .set('Origin', 'https://powerplan.vercel.app.evil.example')
+      .send({ email: newEmail(), password: PASSWORD });
+    expect(res.status).toBe(403);
+  });
+});

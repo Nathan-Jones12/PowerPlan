@@ -1,7 +1,10 @@
 import type { NextConfig } from 'next';
 
-// The browser only talks to this app's domain; /api/* is forwarded to the Express API.
-// That keeps the session cookie first-party (cross-site cookies are blocked by Safari and others).
+// The browser only ever calls this site's own /api path, which keeps the session cookie
+// first-party (cross-site cookies are blocked by Safari and others).
+// - On Vercel: vercel.json routes /api/* to the `api` service before Next.js sees it.
+// - Locally (`npm run dev:web`): the rewrite below forwards /api/* to the Express server.
+//   (`vercel dev` also works and uses the vercel.json routing instead.)
 const API_ORIGIN = (process.env.API_ORIGIN ?? 'http://localhost:4000').replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
@@ -16,6 +19,7 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
+    if (process.env.VERCEL) return [];
     return [{ source: '/api/:path*', destination: `${API_ORIGIN}/api/:path*` }];
   },
 };
