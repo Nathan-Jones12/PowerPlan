@@ -181,3 +181,23 @@ export type Plan = {
   createdAt: string;
   days: PlanDay[];
 };
+
+export type CheckSeverity = 'block' | 'warning' | 'info';
+export type CheckFinding = {
+  rule:
+    | 'session_time'
+    | 'consecutive_days'
+    | 'muscle_not_trained'
+    | 'limitation'
+    | 'clearance'
+    | 'rep_range';
+  severity: CheckSeverity;
+  message: string;
+  dayId?: string;
+  planExerciseId?: string;
+};
+export type PlanCheck = {
+  findings: CheckFinding[];
+  days: { dayId: string; minutes: number }[];
+  canActivate: boolean;
+};

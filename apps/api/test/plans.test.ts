@@ -384,3 +384,82 @@ describe('ownership', () => {
     expect(rows[0]).toEqual({ name: 'My plan', days: 3, exercises: 1 });
   });
 });
+
+describe('check and activation', () => {
+  type Check = {
+    findings: { rule: string; severity: string; message: string; planExerciseId?: string }[];
+    days: { dayId: string; minutes: number }[];
+    canActivate: boolean;
+  };
+
+  it("checks a plan against the user's limitations and session length", async () => {
+    const agent = await newUser({ limitations: ['knee'] });
+    const plan = await createPlan(agent, { template: 'full_body' });
+    const { item } = await addExercise(agent, plan.days[0].id, 'dumbbell-squat');
+    const res = await agent.get(`/api/plans/${plan.id}/check`);
+    expect(res.status).toBe(200);
+    const check = res.body as Check;
+    expect(check.canActivate).toBe(true);
+    // 3 × (40 s + 75 s) ≈ 6 minutes; the other two days are empty.
+    expect(check.days.map((d) => d.minutes)).toEqual([6, 0, 0]);
+    expect(check.findings).toContainEqual(
+      expect.objectContaining({ rule: 'limitation', planExerciseId: item.id }),
+    );
+    expect(check.findings).toContainEqual(expect.objectContaining({ rule: 'muscle_not_trained' }));
+  });
+
+  it('refuses to activate an empty plan', async () => {
+    const agent = await newUser();
+    const plan = await createPlan(agent, { template: 'ppl' });
+    const res = await agent.post(`/api/plans/${plan.id}/activate`);
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatch(/add some exercises/i);
+  });
+
+  it("blocks activation until a doctor's OK is confirmed", async () => {
+    const agent = await newUser({ limitations: ['pregnancy'] });
+    const plan = await createPlan(agent, { template: 'full_body' });
+    await addExercise(agent, plan.days[0].id, 'bodyweight-squat');
+
+    const check = (await agent.get(`/api/plans/${plan.id}/check`)).body as Check;
+    expect(check.canActivate).toBe(false);
+    expect(check.findings[0]).toMatchObject({ rule: 'clearance', severity: 'block' });
+    const blocked = await agent.post(`/api/plans/${plan.id}/activate`);
+    expect(blocked.status).toBe(409);
+    expect(blocked.body.error).toContain('doctor');
+
+    await agent
+      .put('/api/profile/limitations')
+      .send({ limitations: [{ id: limitations.pregnancy, clearanceConfirmed: true }] })
+      .expect(200);
+    const ok = await agent.post(`/api/plans/${plan.id}/activate`);
+    expect(ok.status).toBe(200);
+    expect(ok.body.plan.isActive).toBe(true);
+  });
+
+  it('keeps one active plan at a time, and can deactivate', async () => {
+    const agent = await newUser();
+    const first = await createPlan(agent, { template: 'full_body' });
+    const second = await createPlan(agent, { template: 'full_body' });
+    await addExercise(agent, first.days[0].id, 'bodyweight-squat');
+    await addExercise(agent, second.days[0].id, 'bodyweight-squat');
+
+    await agent.post(`/api/plans/${first.id}/activate`).expect(200);
+    await agent.post(`/api/plans/${second.id}/activate`).expect(200);
+    const list = (await agent.get('/api/plans')).body.plans as { id: string; isActive: boolean }[];
+    expect(list.filter((p) => p.isActive).map((p) => p.id)).toEqual([second.id]);
+
+    const off = await agent.post(`/api/plans/${second.id}/deactivate`);
+    expect(off.body.plan.isActive).toBe(false);
+  });
+
+  it("403 on someone else's check, activate and deactivate", async () => {
+    const owner = await newUser();
+    const plan = await createPlan(owner, { template: 'full_body' });
+    await addExercise(owner, plan.days[0].id, 'bodyweight-squat');
+    const other = await newUser();
+    expect((await other.get(`/api/plans/${plan.id}/check`)).status).toBe(403);
+    expect((await other.post(`/api/plans/${plan.id}/activate`)).status).toBe(403);
+    expect((await other.post(`/api/plans/${plan.id}/deactivate`)).status).toBe(403);
+  });
+});

@@ -23,7 +23,9 @@ import {
   type GoalTemplate,
   type Prescription,
 } from '../rules/plans.js';
+import { checkPlan } from '../rules/checker.js';
 import { GOALS, GOAL_LABELS, type Goal } from './reference.js';
+import { loadProfile } from './profile.js';
 
 export const MAX_PLANS = 20;
 export const MAX_DAYS = 7;
@@ -343,6 +345,89 @@ plansRouter.delete('/:id', async (req, res) => {
     await db.query('DELETE FROM plans WHERE id = $1', [planId]);
   });
   res.status(204).end();
+});
+
+/** Runs the plan checker (rules/checker.ts) against the plan and the user's profile. */
+async function runCheck(db: Queryable, planId: string, userId: string) {
+  const plan = await loadPlan(db, planId, userId);
+  const profile = await loadProfile(userId, db);
+  const { rows } = await db.query<{ min: number | null; max: number | null }>(
+    'SELECT reps_min AS min, reps_max AS max FROM goal_templates WHERE goal = $1',
+    [plan.goal],
+  );
+  const reps = rows[0];
+  const result = checkPlan(
+    {
+      days: plan.days.map((d) => ({
+        id: d.id,
+        name: d.name,
+        exercises: d.exercises.map((e) => ({
+          id: e.id,
+          name: e.exercise.name,
+          category: e.exercise.category,
+          primaryMuscle: e.exercise.primaryMuscle,
+          secondaryMuscles: e.exercise.secondaryMuscles,
+          sets: e.sets,
+          repsMin: e.repsMin,
+          repsMax: e.repsMax,
+          durationSecondsMax: e.durationSecondsMax,
+          restSeconds: e.restSeconds,
+          warnings: e.exercise.warnings,
+        })),
+      })),
+      // A profile always exists here: plans can't be created without one.
+      sessionMinutes: profile?.sessionMinutes ?? 60,
+      goalReps: reps?.min != null && reps.max != null ? { min: reps.min, max: reps.max } : null,
+      goalLabel: plan.goalLabel,
+      clearancePending: profile?.clearancePending ?? [],
+    },
+    plan.goal,
+  );
+  const exerciseCount = plan.days.reduce((n, d) => n + d.exercises.length, 0);
+  return { ...result, exerciseCount };
+}
+
+/** Warnings for the builder's panel: `{ findings, days: [{ dayId, minutes }], canActivate }`. */
+plansRouter.get('/:id/check', async (req, res) => {
+  const planId = idParam(req);
+  const { rows } = await query<Owned>(
+    'SELECT id AS "planId", user_id AS "userId", goal FROM plans WHERE id = $1',
+    [planId],
+  );
+  assertOwner(rows[0], req.userId!, 'Plan');
+  const { exerciseCount: _n, ...check } = await runCheck({ query }, planId, req.userId!);
+  res.json(check);
+});
+
+/**
+ * Makes this the user's one active plan (the one workout mode uses). Refused while a doctor's
+ * OK is pending, or while the plan has no exercises. Other findings don't block activation.
+ */
+plansRouter.post('/:id/activate', async (req, res) => {
+  const planId = idParam(req);
+  const plan = await withTransaction(async (db) => {
+    await lockPlan(db, planId, req.userId!);
+    const check = await runCheck(db, planId, req.userId!);
+    if (!check.exerciseCount) throw new HttpError(409, 'Add some exercises before activating');
+    const blocker = check.findings.find((f) => f.severity === 'block');
+    if (blocker) throw new HttpError(409, blocker.message);
+    await db.query('UPDATE plans SET is_active = (id = $1) WHERE user_id = $2', [
+      planId,
+      req.userId,
+    ]);
+    return loadPlan(db, planId, req.userId!);
+  });
+  res.json({ plan });
+});
+
+plansRouter.post('/:id/deactivate', async (req, res) => {
+  const planId = idParam(req);
+  const plan = await withTransaction(async (db) => {
+    await lockPlan(db, planId, req.userId!);
+    await db.query('UPDATE plans SET is_active = false WHERE id = $1', [planId]);
+    return loadPlan(db, planId, req.userId!);
+  });
+  res.json({ plan });
 });
 
 /** Adds a day at the end: `{ name? }` (defaults to "Day N"). */

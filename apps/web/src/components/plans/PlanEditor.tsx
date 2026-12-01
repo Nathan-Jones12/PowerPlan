@@ -11,11 +11,13 @@ import {
   post,
   put,
   type Alternative,
+  type CheckFinding,
   type ExerciseCard,
   type GoalKey,
   type Plan,
   type PlanDay,
   type PlanExercise,
+  type PlanCheck,
 } from '@/lib/api';
 import { useMe } from '@/lib/useMe';
 import { GOAL_LABELS } from '@/lib/questionnaire';
@@ -24,6 +26,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { FormError } from '@/components/ui/FormError';
+import { CheckPanel } from './CheckPanel';
 import { ExercisePicker } from './ExercisePicker';
 import { ExerciseRow } from './ExerciseRow';
 import { SwapPicker } from './SwapPicker';
@@ -88,6 +91,9 @@ export function PlanEditor() {
   const [status, setStatus] = useState('');
   const [dialog, setDialog] = useState<Dialogs>(null);
   const [renaming, setRenaming] = useState<string | null>(null); // 'plan' or a day id
+  const [check, setCheck] = useState<PlanCheck | null>(null);
+  const [checkedPlan, setCheckedPlan] = useState<Plan | null>(null);
+  const [activating, setActivating] = useState(false);
 
   // Edits run one after another, so a quick "move, move, rename" can't arrive out of order.
   const queue = useRef<Promise<unknown>>(Promise.resolve());
@@ -112,6 +118,25 @@ export function PlanEditor() {
       cancelled = true;
     };
   }, [id]);
+
+  // Re-run the checker after every change (each change replaces `plan`). Only the newest
+  // answer is kept, so a slow check can't overwrite a newer one.
+  useEffect(() => {
+    if (!plan) return;
+    let cancelled = false;
+    api<PlanCheck>(`/api/plans/${plan.id}/check`)
+      .then((c) => {
+        if (cancelled) return;
+        setCheck(c);
+        setCheckedPlan(plan);
+      })
+      .catch(() => {
+        // The panel keeps the last result; the edit itself already reported any error.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [plan]);
 
   useLayoutEffect(() => {
     const ids = focusAfter.current;
@@ -170,6 +195,25 @@ export function PlanEditor() {
 
   const planUrl = `/api/plans/${plan.id}`;
   const days = plan.days;
+  const hasExercises = days.some((d) => d.exercises.length > 0);
+  const minutes = new Map(check?.days.map((d) => [d.dayId, d.minutes]));
+
+  async function setActive(active: boolean) {
+    setActivating(true);
+    await change(
+      () => post(`${planUrl}/${active ? 'activate' : 'deactivate'}`),
+      active ? 'Plan activated' : 'Plan is no longer active',
+    );
+    setActivating(false);
+  }
+
+  /** "See swaps" on a limitation warning opens the swap dialog for that exercise. */
+  function swapFor(finding: CheckFinding) {
+    for (const day of days) {
+      const item = day.exercises.find((e) => e.id === finding.planExerciseId);
+      if (item) return setDialog({ kind: 'swap', day, item });
+    }
+  }
 
   async function deletePlan() {
     if (!plan || !window.confirm(`Delete “${plan.name}”? This can’t be undone.`)) return;
@@ -254,6 +298,17 @@ export function PlanEditor() {
           {status}
         </p>
 
+        <CheckPanel
+          check={check}
+          stale={checkedPlan !== plan}
+          isActive={plan.isActive}
+          hasExercises={hasExercises}
+          busy={activating}
+          onActivate={() => void setActive(true)}
+          onDeactivate={() => void setActive(false)}
+          onSwap={swapFor}
+        />
+
         {days.length === 0 && (
           <p className="rounded-xl border border-line p-6 text-muted">
             This plan has no days yet. Add one to start picking exercises.
@@ -285,6 +340,11 @@ export function PlanEditor() {
                 ) : (
                   <h2 id={headingId} className="flex-1 text-xl font-semibold">
                     <span className="text-muted">Day {d + 1}:</span> {day.name}
+                    {(minutes.get(day.id) ?? 0) > 0 && (
+                      <span className="ml-2 text-sm font-normal text-muted">
+                        · about {minutes.get(day.id)} min
+                      </span>
+                    )}
                   </h2>
                 )}
                 <div

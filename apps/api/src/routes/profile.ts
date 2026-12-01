@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { pool, query, withTransaction, type Queryable } from '../db.js';
 import { HttpError } from '../lib/errors.js';
 import { requireAuth } from '../lib/auth.js';
-import { GOALS } from './reference.js';
+import { GOALS, type Goal } from './reference.js';
 
 /** The readiness screen has this many yes/no questions (wording lives in the web app). */
 export const READINESS_QUESTION_COUNT = 7;
@@ -52,7 +52,16 @@ export type UserLimitation = {
 
 /** The user's questionnaire answers, equipment and limitations; null before onboarding. */
 export async function loadProfile(userId: string, db: Queryable = pool) {
-  const { rows } = await db.query(
+  const { rows } = await db.query<{
+    goal: Goal;
+    experience: string;
+    location: string;
+    daysPerWeek: number;
+    sessionMinutes: number;
+    units: string;
+    readinessFlagged: boolean;
+    readinessAnsweredAt: string | null;
+  }>(
     `SELECT goal, experience, location, days_per_week AS "daysPerWeek",
             session_minutes AS "sessionMinutes", units,
             readiness_flagged AS "readinessFlagged", readiness_answered_at AS "readinessAnsweredAt"
