@@ -148,3 +148,81 @@ standing-calf-raises,lower_back,caution,The shoulder pads press weight down thro
 standing-calf-raises,seated,avoid,Standing exercise.
 calf-raises-with-bands,shoulder,caution,Holding the band handles up at your shoulders. Hold them lower if it hurts.
 calf-raises-with-bands,seated,avoid,Standing exercise.
+dumbbell-bench-press,shoulder,caution,Lower the weights only as far as feels comfortable. A neutral (palms-facing) grip may be easier.
+dumbbell-bench-press,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+dumbbell-bench-press,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+dumbbell-bench-press,surgery,caution,Loaded upper-body lift. Follow your surgeon's guidance.
+dumbbell-bench-press,seated,avoid,Lying on a bench.
+incline-dumbbell-press,shoulder,caution,The incline angle puts more load on the front of the shoulder. Press only as high as feels comfortable.
+incline-dumbbell-press,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+incline-dumbbell-press,surgery,caution,Loaded upper-body lift. Follow your surgeon's guidance.
+barbell-bench-press-medium-grip,shoulder,caution,A fixed bar can strain sore shoulders. Dumbbells let your arms find a comfortable path.
+barbell-bench-press-medium-grip,wrist,caution,Keep your wrists straight and stacked over your elbows.
+barbell-bench-press-medium-grip,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+barbell-bench-press-medium-grip,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+barbell-bench-press-medium-grip,surgery,caution,Heavy upper-body lift. Follow your surgeon's guidance.
+barbell-bench-press-medium-grip,seated,avoid,Lying on a bench.
+barbell-incline-bench-press-medium-grip,shoulder,caution,The incline angle and fixed bar can strain sore shoulders. Dumbbells may be easier.
+barbell-incline-bench-press-medium-grip,wrist,caution,Keep your wrists straight and stacked over your elbows.
+barbell-incline-bench-press-medium-grip,heart,caution,Heavy pressing can raise blood pressure. Breathe out as you press and don't hold your breath.
+barbell-incline-bench-press-medium-grip,surgery,caution,Heavy upper-body lift. Follow your surgeon's guidance.
+dumbbell-flyes,shoulder,caution,Stretches the front of the shoulder. Keep your elbows bent and stop before it feels strained.
+dumbbell-flyes,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+dumbbell-flyes,seated,avoid,Lying on a bench.
+cable-crossover,shoulder,caution,Stretches the front of the shoulder. Keep the movement small at first.
+cable-crossover,seated,avoid,Standing exercise.
+standing-military-press,shoulder,caution,Overhead pressing can aggravate the shoulder. Press only as high as feels comfortable.
+standing-military-press,lower_back,caution,Pressing overhead while standing can make you arch your lower back. A seated press with back support may be easier.
+standing-military-press,heart,caution,Overhead lifting can raise blood pressure. Use light weights and keep breathing.
+standing-military-press,pregnancy,caution,Overhead pressing while standing needs balance. A seated press with back support may be more comfortable.
+standing-military-press,surgery,caution,Overhead lifting. Follow your surgeon's guidance.
+standing-military-press,seated,avoid,Standing exercise.
+lateral-raise-with-bands,shoulder,caution,Stop below shoulder height if it pinches.
+bench-dips,shoulder,avoid,Lowering behind you pushes the shoulder to the end of its range.
+bench-dips,wrist,caution,Puts your bodyweight on bent wrists.
+bench-dips,surgery,caution,Bodyweight exercise. Follow your surgeon's guidance.
+bench-dips,seated,avoid,Needs you to lower your body off a bench.
+dips-triceps-version,shoulder,avoid,Lowering your full bodyweight pushes the shoulder to the end of its range.
+dips-triceps-version,wrist,caution,Puts your full bodyweight through your wrists.
+dips-triceps-version,heart,caution,Lifting your full bodyweight can raise blood pressure. Keep breathing throughout.
+dips-triceps-version,pregnancy,caution,Lifting your full bodyweight. A seated triceps press may be more comfortable.
+dips-triceps-version,surgery,caution,Lifting your full bodyweight. Follow your surgeon's guidance.
+dips-triceps-version,seated,avoid,Needs you to support your full bodyweight.
+triceps-pushdown,wrist,caution,A straight bar can strain the wrist. A rope attachment lets your wrists turn and may be easier.
+triceps-pushdown,seated,avoid,Standing exercise.
+seated-triceps-press,shoulder,caution,Holding the weight overhead can aggravate the shoulder. A pushdown may be easier.
+seated-triceps-press,heart,caution,Overhead lifting can raise blood pressure. Use a light weight and keep breathing.
+band-skull-crusher,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+band-skull-crusher,seated,avoid,Lying exercise.
+ez-bar-skullcrusher,pregnancy,caution,"Lying on your back. Later in pregnancy this may cause dizziness, so keep sets short."
+ez-bar-skullcrusher,seated,avoid,Lying on a bench.
+pullups,shoulder,caution,Hanging and pulling overhead can aggravate the shoulder. A row or a lighter pulldown may be easier.
+pullups,heart,caution,Lifting your full bodyweight can raise blood pressure. Keep breathing throughout.
+pullups,pregnancy,caution,Hanging and lifting your full bodyweight strains the abdomen. A pulldown may be more comfortable.
+pullups,surgery,caution,"Lifting your full bodyweight, which strains the abdomen. Follow your surgeon's guidance."
+pullups,seated,avoid,Needs you to hang from a bar.
+chin-up,shoulder,caution,Hanging and pulling overhead can aggravate the shoulder. A row or a lighter pulldown may be easier.
+chin-up,wrist,caution,The palms-facing grip can strain the wrist.
+chin-up,heart,caution,Lifting your full bodyweight can raise blood pressure. Keep breathing throughout.
+chin-up,pregnancy,caution,Hanging and lifting your full bodyweight strains the abdomen. A pulldown may be more comfortable.
+chin-up,surgery,caution,"Lifting your full bodyweight, which strains the abdomen. Follow your surgeon's guidance."
+chin-up,seated,avoid,Needs you to hang from a bar.
+band-assisted-pull-up,shoulder,caution,Hanging and pulling overhead can aggravate the shoulder.
+band-assisted-pull-up,pregnancy,caution,Stepping into the band needs balance. A pulldown may be more comfortable.
+band-assisted-pull-up,surgery,caution,Hanging from a bar strains the abdomen. Follow your surgeon's guidance.
+band-assisted-pull-up,seated,avoid,Needs you to hang from a bar.
+wide-grip-lat-pulldown,shoulder,caution,"Pull the bar to your chest, never behind your neck. A closer grip may be easier."
+close-grip-front-lat-pulldown,shoulder,caution,Pulling from overhead can aggravate the shoulder. Stop where it feels comfortable.
+straight-arm-pulldown,shoulder,caution,Starts with your arms overhead. Keep the range small if it pinches.
+straight-arm-pulldown,seated,avoid,Standing exercise.
+seated-cable-rows,lower_back,caution,Keep your back upright and don't rock to move the weight.
+bent-over-barbell-row,lower_back,caution,Holding a bent-over position with a barbell loads the lower back. A chest-supported or seated row may be easier.
+bent-over-barbell-row,pregnancy,caution,Bent-over position. A seated row may be more comfortable.
+bent-over-barbell-row,heart,caution,Heavy pulls can raise blood pressure. Breathe out as you pull and don't hold your breath.
+bent-over-barbell-row,surgery,caution,Heavy lift in a bent-over position. Follow your surgeon's guidance.
+bent-over-barbell-row,seated,avoid,Needs a bent-over position.
+inverted-row,pregnancy,caution,Holding your body straight under a bar strains the abdomen. A seated row may be more comfortable.
+inverted-row,seated,avoid,Needs you to hang under a bar.
+reverse-flyes,lower_back,caution,Holding a bent-over position loads the lower back. Lie face down on an incline bench instead.
+reverse-flyes,pregnancy,caution,Bent-over position. A band pull-apart may be more comfortable.
+reverse-flyes,seated,avoid,Needs a bent-over position.

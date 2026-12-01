@@ -26,8 +26,7 @@ export function SignupForm() {
         displayName: form.get('displayName') || undefined,
         acceptedDisclaimer: form.get('acceptedDisclaimer') === 'on',
       });
-      // Day 4: this becomes /onboarding (the profile questionnaire).
-      router.replace('/dashboard');
+      router.replace('/onboarding');
       router.refresh();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');

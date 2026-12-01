@@ -4,6 +4,7 @@ import { query } from '../db.js';
 import { HttpError } from '../lib/errors.js';
 import { endSession, requireAuth, verifyPassword } from '../lib/auth.js';
 import { USER_COLUMNS, type PublicUser } from './auth.js';
+import { loadProfile } from './profile.js';
 
 export const meRouter = Router();
 meRouter.use(requireAuth);
@@ -13,14 +14,7 @@ meRouter.get('/', async (req, res) => {
   const { rows } = await query<PublicUser>(`SELECT ${USER_COLUMNS} FROM users WHERE id = $1`, [
     req.userId,
   ]);
-  const profile = await query(
-    `SELECT goal, experience, location, days_per_week AS "daysPerWeek",
-            session_minutes AS "sessionMinutes", units,
-            readiness_flagged AS "readinessFlagged", readiness_answered_at AS "readinessAnsweredAt"
-     FROM profiles WHERE user_id = $1`,
-    [req.userId],
-  );
-  res.json({ user: rows[0], profile: profile.rows[0] ?? null });
+  res.json({ user: rows[0], profile: await loadProfile(req.userId!) });
 });
 
 const DeleteBody = z.object({ password: z.string().min(1, 'Enter your password to confirm') });

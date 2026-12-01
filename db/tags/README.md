@@ -41,6 +41,9 @@ rejects notes containing "safe", "treats" or "cures").
 `easier` (a regression), `joint_friendly` (less load on the sore area; set `limitation`),
 `no_equipment`, `seated`. When `limitation` is set, the swap ranks higher for users with it.
 
+`no_equipment` means the swap needs nothing but the floor, a wall or a sturdy chair. Anything that
+needs a pull-up bar, band, ball or bench does not count.
+
 ## Applying changes
 
 ```bash

@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { AppHeader } from '@/components/AppHeader';
+import { ProfileSummary } from '@/components/ProfileSummary';
 import { Disclaimer } from '@/components/Disclaimer';
 import { useMe } from '@/lib/useMe';
 
@@ -23,15 +25,24 @@ export default function DashboardPage() {
               Welcome{me.me.user.displayName ? `, ${me.me.user.displayName}` : ''}
             </h1>
             {me.me.profile ? (
-              <p className="text-muted">Your plans will show up here.</p>
+              <>
+                <ProfileSummary profile={me.me.profile} />
+                <p className="text-muted">Your plans will show up here.</p>
+              </>
             ) : (
               <section className="rounded-xl border border-line p-6">
                 <h2 className="text-lg font-semibold">Set up your profile</h2>
                 <p className="mt-1 text-muted">
                   Tell us your goal, where you train, your equipment and any limitations, and
-                  PowerPlan will narrow the exercise library to what fits you.
+                  PowerPlan will narrow the exercise library to what fits you. It takes about two
+                  minutes.
                 </p>
-                <p className="mt-4 text-sm text-muted">The questionnaire arrives on Day 4.</p>
+                <Link
+                  href="/onboarding"
+                  className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Start the questionnaire
+                </Link>
               </section>
             )}
             <Disclaimer className="border-t border-line pt-6" />

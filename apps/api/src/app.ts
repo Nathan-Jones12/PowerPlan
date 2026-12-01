@@ -9,6 +9,8 @@ import { defaultRateLimits, type RateLimits } from './lib/rate-limit.js';
 import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
+import { profileRouter } from './routes/profile.js';
+import { referenceRouter } from './routes/reference.js';
 
 export type AppOptions = { rateLimits?: Partial<RateLimits> };
 
@@ -27,6 +29,8 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRouter(rateLimits));
   app.use('/api/me', meRouter);
+  app.use('/api/profile', profileRouter);
+  app.use('/api', referenceRouter); // /api/goals, /api/equipment, /api/limitations
 
   app.use(notFound);
   app.use(errorHandler);

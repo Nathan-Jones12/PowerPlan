@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { api, ApiError } from '@/lib/api';
@@ -41,6 +42,12 @@ export default function AccountPage() {
             <dd>{me.me.user.email}</dd>
             <dt className="text-muted">Name</dt>
             <dd>{me.me.user.displayName ?? '—'}</dd>
+            <dt className="text-muted">Profile</dt>
+            <dd>
+              <Link href="/onboarding" className="font-medium text-accent hover:underline">
+                {me.me.profile ? 'Edit goal, equipment and limitations' : 'Set up your profile'}
+              </Link>
+            </dd>
           </dl>
         )}
 

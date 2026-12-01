@@ -37,16 +37,56 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const post = <T>(path: string, data?: unknown) =>
   api<T>(path, { method: 'POST', body: data === undefined ? undefined : JSON.stringify(data) });
 
+export const put = <T>(path: string, data: unknown) =>
+  api<T>(path, { method: 'PUT', body: JSON.stringify(data) });
+
 export type Health = { status: 'ok' | 'degraded'; db: 'up' | 'down' };
 export type User = { id: string; email: string; displayName: string | null; createdAt: string };
+
+export type GoalKey =
+  'build_muscle' | 'strength' | 'lose_fat' | 'endurance' | 'general' | 'mobility';
+export type Experience = 'beginner' | 'intermediate' | 'advanced';
+export type Location = 'home' | 'gym' | 'outdoors' | 'travel';
+export type Units = 'lb' | 'kg';
+type Range = { min: number; max: number } | null;
+
+export type Goal = {
+  key: GoalKey;
+  label: string;
+  sets: Range;
+  reps: Range;
+  holdSeconds: Range;
+  restSeconds: number | null;
+  cardioMinutesWeek: number | null;
+};
+export type Equipment = { id: number; name: string };
+export type Limitation = {
+  id: number;
+  key: string;
+  name: string;
+  description: string | null;
+  requiresClearance: boolean;
+};
+export type UserLimitation = {
+  id: number;
+  key: string;
+  name: string;
+  severity: 1 | 2 | 3 | null;
+  requiresClearance: boolean;
+  clearanceConfirmedAt: string | null;
+};
 export type Profile = {
-  goal: string;
-  experience: string;
-  location: string;
+  goal: GoalKey;
+  experience: Experience;
+  location: Location;
   daysPerWeek: number;
   sessionMinutes: number;
-  units: 'lb' | 'kg';
+  units: Units;
   readinessFlagged: boolean;
   readinessAnsweredAt: string | null;
+  equipmentIds: number[];
+  limitations: UserLimitation[];
+  /** Names of limitations still waiting for a doctor's clearance. */
+  clearancePending: string[];
 };
 export type Me = { user: User; profile: Profile | null };
