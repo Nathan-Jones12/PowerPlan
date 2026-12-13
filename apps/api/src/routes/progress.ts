@@ -87,11 +87,21 @@ progressRouter.get('/summary', async (req, res) => {
   );
   const lib = await getLibrary();
 
+  // Everything lifted in finished workouts: reps × weight, skipping sets flagged as painful.
+  const { rows: volume } = await query<{ kg: number }>(
+    `SELECT COALESCE(sum(l.reps * l.weight_kg), 0)::numeric AS kg
+     FROM set_logs l JOIN workout_sessions s ON s.id = l.session_id
+     WHERE s.user_id = $1 AND s.ended_at IS NOT NULL AND NOT l.pain_flag
+       AND l.reps > 0 AND l.weight_kg > 0`,
+    [userId],
+  );
+
   res.json({
     timeZone: tz,
     streakWeeks: weekStreak(dates, today),
     workoutsThisWeek: dates.filter((d) => weekStart(d) === thisWeek).length,
     totalWorkouts: dates.length,
+    totalLiftedKg: Math.round(volume[0]?.kg ?? 0),
     lastWorkout: dates.at(-1) ?? null,
     weeklyVolume: weeklyVolume(sets, tz, today, WEEKS),
     strengthExercises: exercises
