@@ -1,31 +1,25 @@
 @import 'tailwindcss';
 
+/* Brand theme: always dark, like the logo — charcoal, plate grey and logo orange.
+   Contrast on --background: foreground ~17:1, muted ~7:1, accent ~7.5:1; on-accent on accent ~8:1. */
 :root {
-  --background: #ffffff;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --line: #e4e4e7;
-  --accent: #c2410c;
-  --on-accent: #ffffff;
-  --danger: #b91c1c;
-  /* Chart marks (validated: lightness band + 3:1 contrast on the surface). */
-  --chart-1: #c2410c;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #f4f4f5;
-    --muted: #a1a1aa;
-    --line: #27272a;
-    --accent: #fb923c;
-    --on-accent: #1c0a00;
-    --danger: #f87171;
-    --chart-1: #ea580c;
-  }
+  color-scheme: dark;
+  --background: #111113;
+  --surface: #1a1a1e;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #2e2e33;
+  --plate: #5c5c63;
+  --accent: #ff7a00;
+  --on-accent: #140800;
+  --danger: #f87171;
+  /* Chart marks (3:1+ against the surface). */
+  --chart-1: #ff7a00;
 }
 
 @theme inline {
+  --color-surface: var(--surface);
+  --color-plate: var(--plate);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -34,12 +28,70 @@
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
   --color-chart-1: var(--chart-1);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Type scale: one step larger than Tailwind's defaults, so the many
+   `text-sm` labels read at a normal 16px and headings have real presence. */
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.875rem;
+  --text-xl: 1.625rem;
+  --text-xl--line-height: 2.125rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.375rem;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.5rem;
+  --text-4xl--line-height: 1.05;
+  --text-5xl: 4.5rem;
+  --text-5xl--line-height: 1;
+}
+
+html {
+  /* Everything is sized in rem, so this scales text, boxes and spacing together (18px base). */
+  font-size: 112.5%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    text-transform: uppercase;
+  }
+}
+
+/* Page titles sit on a black band with a plate-grey rim, like "POWERPLAN" on the logo. */
+@utility title-band {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.12em 0.45em 0.06em;
+  background: #000;
+  color: var(--accent);
+  border: 3px solid #000;
+  border-radius: 0.2em;
+  outline: 2px solid var(--plate);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #000;
+  margin: 5px 0 5px 5px;
 }

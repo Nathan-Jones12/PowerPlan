@@ -13,7 +13,7 @@ export default function DashboardPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
         {me.status === 'loading' && <p className="text-muted">Loading…</p>}
         {me.status === 'error' && (
           <p role="alert" className="text-danger">
@@ -22,7 +22,7 @@ export default function DashboardPage() {
         )}
         {me.status === 'ready' && (
           <>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="title-band text-3xl font-extrabold tracking-wide">
               Welcome{me.me.user.displayName ? `, ${me.me.user.displayName}` : ''}
             </h1>
             {me.me.profile ? (
@@ -31,19 +31,19 @@ export default function DashboardPage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/workout"
-                    className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex h-11 items-center self-start rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Start a workout
                   </Link>
                   <Link
                     href="/plans"
-                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 font-display text-lg font-bold uppercase tracking-wide transition hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Your plans
                   </Link>
                   <Link
                     href="/library"
-                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex h-11 items-center self-start rounded-lg border border-line px-5 font-display text-lg font-bold uppercase tracking-wide transition hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Browse exercises for you
                   </Link>
@@ -51,6 +51,7 @@ export default function DashboardPage() {
                 <ProgressSection
                   units={me.me.profile.units}
                   daysPerWeek={me.me.profile.daysPerWeek}
+                  heightCm={me.me.profile.heightCm}
                 />
               </>
             ) : (
@@ -63,7 +64,7 @@ export default function DashboardPage() {
                 </p>
                 <Link
                   href="/onboarding"
-                  className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Start the questionnaire
                 </Link>

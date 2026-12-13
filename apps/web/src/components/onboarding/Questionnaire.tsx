@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { useResetOnHide } from '@/lib/useResetOnHide';
 import {
   ApiError,
+  post,
   put,
   type Equipment,
   type Experience,
@@ -26,7 +27,10 @@ import {
   SEVERITY,
   equipmentLabel,
 } from '@/lib/questionnaire';
+import { cmToFeetInches, feetInchesToCm, formatHeight, localToday } from '@/lib/body';
+import { fromKg, toKg } from '@/lib/units';
 import { Button } from '@/components/ui/Button';
+import { Field } from '@/components/ui/Field';
 import { Choice, Pills } from '@/components/ui/Choice';
 import { FormError } from '@/components/ui/FormError';
 import { DISCLAIMER } from '@/components/Disclaimer';
@@ -46,6 +50,7 @@ type StepId =
   | 'where'
   | 'equipment'
   | 'schedule'
+  | 'body'
   | 'limitations'
   | 'clearance'
   | 'readiness';
@@ -79,6 +84,15 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
     initial?.sessionMinutes ?? 45,
   );
   const [units, setUnits] = useState<Units>(initial?.units ?? 'lb');
+  // Height is kept as text in both unit systems, synced as the user types.
+  const initialFtIn = initial?.heightCm ? cmToFeetInches(initial.heightCm) : null;
+  const [heightCm, setHeightCm] = useState(
+    initial?.heightCm ? String(Math.round(initial.heightCm)) : '',
+  );
+  const [heightFt, setHeightFt] = useState(initialFtIn ? String(initialFtIn.feet) : '');
+  const [heightIn, setHeightIn] = useState(initialFtIn ? String(initialFtIn.inches) : '');
+  // Weight is only logged when typed; editing the profile does not re-log the last weigh-in.
+  const [weight, setWeight] = useState('');
   const [picked, setPicked] = useState<Map<number, Picked>>(
     () =>
       new Map(
@@ -101,6 +115,7 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
     'where',
     'equipment',
     'schedule',
+    'body',
     'limitations',
     ...(needsClearance.length ? (['clearance'] as const) : []),
     'readiness',
@@ -161,6 +176,43 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
 
   const readinessYes = readiness.some((a) => a === true);
 
+  function changeHeightCm(value: string) {
+    setHeightCm(value);
+    const cm = Number(value);
+    if (value && cm > 0) {
+      const { feet, inches } = cmToFeetInches(cm);
+      setHeightFt(String(feet));
+      setHeightIn(String(inches));
+    }
+  }
+  function changeHeightFtIn(ft: string, inch: string) {
+    setHeightFt(ft);
+    setHeightIn(inch);
+    if (ft) setHeightCm(String(Math.round(feetInchesToCm(Number(ft), Number(inch) || 0))));
+    else setHeightCm('');
+  }
+
+  /** Height in cm from whichever fields the chosen units show; null if left blank. */
+  function parsedHeight(): number | null | 'invalid' {
+    if (units === 'kg') {
+      if (!heightCm.trim()) return null;
+      const cm = Number(heightCm);
+      return cm >= 90 && cm <= 250 ? cm : 'invalid';
+    }
+    if (!heightFt.trim() && !heightIn.trim()) return null;
+    const ft = Number(heightFt);
+    const inch = Number(heightIn || 0);
+    if (!Number.isFinite(ft) || !Number.isFinite(inch) || inch < 0 || inch >= 12) return 'invalid';
+    const cm = feetInchesToCm(ft, inch);
+    return cm >= 90 && cm <= 250 ? cm : 'invalid';
+  }
+  /** Weight in kg, null if left blank. */
+  function parsedWeight(): number | null | 'invalid' {
+    if (!weight.trim()) return null;
+    const kg = toKg(Number(weight), units);
+    return kg >= 20 && kg <= 400 ? Math.round(kg * 100) / 100 : 'invalid';
+  }
+
   function problem(): string | null {
     switch (step) {
       case 'goal':
@@ -171,6 +223,16 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
         return location ? null : 'Pick where you will train to continue.';
       case 'schedule':
         return daysPerWeek && sessionMinutes ? null : 'Pick days per week and session length.';
+      case 'body':
+        if (parsedHeight() === 'invalid')
+          return units === 'kg'
+            ? 'Enter a height between 90 and 250 cm, or leave it blank.'
+            : 'Enter a height between 3′ and 8′ 2″ (inches 0–11), or leave it blank.';
+        if (parsedWeight() === 'invalid')
+          return units === 'kg'
+            ? 'Enter a weight between 20 and 400 kg, or leave it blank.'
+            : 'Enter a weight between 45 and 880 lb, or leave it blank.';
+        return null;
       case 'readiness':
         return redoReadiness && readiness.some((a) => a === null)
           ? 'Answer every question (yes or no) to continue.'
@@ -201,6 +263,7 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
         daysPerWeek,
         sessionMinutes,
         units,
+        heightCm: parsedHeight(),
         equipmentIds: [...equipmentIds],
         limitations: [...picked].map(([id, p]) => ({
           id,
@@ -209,6 +272,9 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
         })),
         ...(redoReadiness ? { readinessAnswers: readiness } : {}),
       });
+      const weightKg = parsedWeight();
+      if (typeof weightKg === 'number')
+        await post('/api/metrics', { date: localToday(), weightKg });
       router.replace('/dashboard');
       router.refresh();
     } catch (err) {
@@ -231,6 +297,10 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
       'Bodyweight exercises are always included. Tick everything you can use.',
     ],
     schedule: ['How much time do you have?', 'The plan checker warns if a day runs too long.'],
+    body: [
+      'Your height and weight',
+      'Optional. Used to track your body weight over time and work out your BMI. Only you can see it.',
+    ],
     limitations: [
       'Anything we should plan around?',
       'Optional. PowerPlan will hide exercises that are commonly hard on these areas and suggest ones that may be easier on them.',
@@ -272,7 +342,7 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight outline-none sm:text-3xl"
+          className="text-2xl font-extrabold tracking-wide outline-none sm:text-3xl"
         >
           {title}
         </h1>
@@ -386,6 +456,82 @@ export function Questionnaire({ goals, equipment, limitations, initial }: Props)
             value={units}
             onChange={setUnits}
           />
+        </div>
+      )}
+
+      {step === 'body' && (
+        <div className="flex flex-col gap-6">
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 text-sm font-medium">Height</legend>
+            {units === 'kg' ? (
+              <div className="max-w-40">
+                <Field
+                  label="Centimetres"
+                  name="heightCm"
+                  type="number"
+                  inputMode="decimal"
+                  min={90}
+                  max={250}
+                  value={heightCm}
+                  onChange={(e) => changeHeightCm(e.target.value)}
+                />
+              </div>
+            ) : (
+              <div className="flex gap-3">
+                <div className="w-28">
+                  <Field
+                    label="Feet"
+                    name="heightFt"
+                    type="number"
+                    inputMode="numeric"
+                    min={3}
+                    max={8}
+                    value={heightFt}
+                    onChange={(e) => changeHeightFtIn(e.target.value, heightIn)}
+                  />
+                </div>
+                <div className="w-28">
+                  <Field
+                    label="Inches"
+                    name="heightIn"
+                    type="number"
+                    inputMode="decimal"
+                    min={0}
+                    max={11.5}
+                    step={0.5}
+                    value={heightIn}
+                    onChange={(e) => changeHeightFtIn(heightFt, e.target.value)}
+                  />
+                </div>
+              </div>
+            )}
+          </fieldset>
+          <div className="max-w-56">
+            <Field
+              label={`${editing ? 'Today’s weight' : 'Weight'} (${units})`}
+              name="weight"
+              type="number"
+              inputMode="decimal"
+              step={0.1}
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              placeholder={
+                initial?.latestWeight
+                  ? `Last: ${fromKg(initial.latestWeight.weightKg, units)}`
+                  : undefined
+              }
+              hint={
+                editing
+                  ? 'Leave blank to keep your weight log as it is.'
+                  : 'Saved as today’s weigh-in. Log more from your dashboard.'
+              }
+            />
+          </div>
+          {initial?.heightCm && (
+            <p className="text-sm text-muted">
+              Saved height: {formatHeight(initial.heightCm, units)}. Clear the fields to remove it.
+            </p>
+          )}
         </div>
       )}
 

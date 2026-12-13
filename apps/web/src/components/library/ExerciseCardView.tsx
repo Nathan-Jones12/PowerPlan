@@ -14,7 +14,7 @@ type Props = {
 /** A library result. The whole card is one link; badges sit inside it. */
 export function ExerciseCardView({ exercise: ex, flagUnchecked, children }: Props) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border border-line transition hover:border-foreground/30 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent/40">
+    <li className="flex flex-col overflow-hidden rounded-xl border border-line transition hover:border-accent hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent/40">
       <Link href={`/library/${ex.slug}`} className="flex flex-1 flex-col outline-none">
         <div className="aspect-[4/3] bg-foreground/5">
           {ex.imageUrl && (

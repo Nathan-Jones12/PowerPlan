@@ -98,7 +98,7 @@ export function CheckPanel({
                 <button
                   type="button"
                   onClick={() => onSwap(f)}
-                  className="inline-flex h-9 items-center rounded-lg border border-line bg-background px-3 text-sm font-medium hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex h-9 items-center rounded-lg border border-line bg-background px-3 font-display text-base font-bold uppercase tracking-wide transition hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   See swaps
                 </button>

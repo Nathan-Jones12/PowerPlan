@@ -43,7 +43,7 @@ export function Dialog({ open, onClose, title, children }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg px-2 py-1 text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+            className="rounded-lg px-2 py-1 text-sm text-muted transition hover:bg-accent/15 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             Close
           </button>

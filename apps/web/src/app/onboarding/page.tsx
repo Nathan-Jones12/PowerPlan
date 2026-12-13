@@ -40,7 +40,7 @@ export default function OnboardingPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
         {message ? (
           <p role="alert" className="text-danger">
             {message}

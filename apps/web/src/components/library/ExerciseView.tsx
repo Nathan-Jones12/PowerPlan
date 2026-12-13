@@ -57,7 +57,7 @@ export function ExerciseView() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 sm:px-8 py-10">
         <Link href="/library" className="text-sm font-medium text-accent hover:underline">
           ← Back to the library
         </Link>
@@ -72,7 +72,7 @@ export function ExerciseView() {
         {ex && (
           <>
             <header className="flex flex-col gap-3">
-              <h1 className="text-3xl font-bold tracking-tight">{ex.name}</h1>
+              <h1 className="title-band text-3xl font-extrabold tracking-wide">{ex.name}</h1>
               <div className="flex flex-wrap gap-1.5">
                 <DifficultyBadge level={ex.difficulty} />
                 <span className="inline-flex items-center rounded-full bg-foreground/5 px-2.5 py-0.5 text-xs font-medium text-muted">

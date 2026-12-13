@@ -13,7 +13,7 @@ const PAGE_SIZE = 24;
 type Filters = { muscles: string[]; categories: string[] };
 
 const chip =
-  'inline-flex h-9 cursor-pointer items-center rounded-full border border-line px-3.5 text-sm font-medium transition hover:border-foreground/30 has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40';
+  'inline-flex h-9 cursor-pointer items-center rounded-full border border-line px-3.5 text-sm font-medium transition hover:border-accent hover:text-accent has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40';
 
 function ChipGroup<T extends string | number>(props: {
   legend: string;
@@ -151,9 +151,9 @@ export default function LibraryPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Exercise library</h1>
+          <h1 className="title-band text-3xl font-extrabold tracking-wide">Exercise library</h1>
           <p className="mt-1 text-muted">
             {forMeActive
               ? 'Showing exercises that fit your equipment, level and limitations.'

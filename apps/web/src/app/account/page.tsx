@@ -39,8 +39,8 @@ export default function AccountPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight">Account</h1>
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 sm:px-8 py-10">
+        <h1 className="title-band text-3xl font-extrabold tracking-wide">Account</h1>
         {me.status === 'ready' && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
             <dt className="text-muted">Email</dt>
