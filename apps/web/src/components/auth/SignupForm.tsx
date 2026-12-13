@@ -41,7 +41,7 @@ export function SignupForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
+      <h1 className="title-band text-2xl font-extrabold tracking-wide">Create your account</h1>
       <FormError message={error} />
       <Field label="Name (optional)" name="displayName" autoComplete="given-name" maxLength={60} />
       <Field label="Email" name="email" type="email" autoComplete="email" required />

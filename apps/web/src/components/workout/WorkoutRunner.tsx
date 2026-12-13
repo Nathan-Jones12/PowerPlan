@@ -129,7 +129,7 @@ export function WorkoutRunner() {
     return (
       <>
         <AppHeader />
-        <main className="mx-auto w-full max-w-3xl px-4 py-10">
+        <main className="mx-auto w-full max-w-6xl px-4 sm:px-8 py-10">
           <p role="alert" className="text-danger">
             {loadError}
           </p>
@@ -146,7 +146,7 @@ export function WorkoutRunner() {
     return (
       <>
         <AppHeader />
-        <p className="mx-auto w-full max-w-3xl px-4 py-10 text-muted">Loading…</p>
+        <p className="mx-auto w-full max-w-6xl px-4 sm:px-8 py-10 text-muted">Loading…</p>
       </>
     );
 
@@ -238,7 +238,7 @@ export function WorkoutRunner() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 sm:px-8 py-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">
             {data.day ? `${data.day.planName} · ${data.day.name}` : 'Workout'}
@@ -261,7 +261,7 @@ export function WorkoutRunner() {
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="text-3xl font-bold tracking-tight outline-none"
+                className="text-3xl font-extrabold tracking-wide outline-none"
               >
                 {exercise.name}
               </h1>
@@ -319,7 +319,7 @@ export function WorkoutRunner() {
                       <button
                         type="button"
                         onClick={() => removeSet(s.id)}
-                        className="rounded px-2 py-1 text-muted hover:text-danger focus-visible:outline-2 focus-visible:outline-accent"
+                        className="rounded px-2 py-1 text-muted transition hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-accent"
                         aria-label={`Remove set ${i + 1}`}
                       >
                         Remove
@@ -493,8 +493,8 @@ function FinishForm({
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight">Finish workout</h1>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
+        <h1 className="title-band text-3xl font-extrabold tracking-wide">Finish workout</h1>
         <p className="text-muted">{data.sets.filter((s) => !s.painFlag).length} sets logged.</p>
         <form onSubmit={save} className="flex flex-col gap-6">
           <FormError message={error} />
@@ -554,8 +554,8 @@ function Summary({
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight" role="status">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
+        <h1 className="title-band text-3xl font-extrabold tracking-wide" role="status">
           Workout saved
         </h1>
         <p className="text-muted">
@@ -584,13 +584,13 @@ function Summary({
         <div className="flex flex-wrap gap-3">
           <Link
             href="/dashboard"
-            className="inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90"
+            className="inline-flex h-11 items-center rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30"
           >
             Back to the dashboard
           </Link>
           <Link
             href="/workout"
-            className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5"
+            className="inline-flex h-11 items-center rounded-lg border border-line px-5 font-display text-lg font-bold uppercase tracking-wide transition hover:border-accent hover:bg-accent/10 hover:text-accent"
           >
             Workouts
           </Link>

@@ -33,7 +33,10 @@ import { ExerciseRow } from './ExerciseRow';
 import { SwapPicker } from './SwapPicker';
 
 const smallButton =
-  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-line px-3 font-display text-base font-bold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
+const smallButtonHover =
+  'enabled:hover:border-accent enabled:hover:bg-accent/10 enabled:hover:text-accent';
+const smallButtonDangerHover = 'enabled:hover:border-danger enabled:hover:bg-danger/10';
 
 type Dialogs =
   { kind: 'add'; day: PlanDay } | { kind: 'swap'; day: PlanDay; item: PlanExercise } | null;
@@ -176,7 +179,7 @@ export function PlanEditor() {
     return (
       <>
         <AppHeader />
-        <main className="mx-auto w-full max-w-4xl px-4 py-10">
+        <main className="mx-auto w-full max-w-6xl px-4 sm:px-8 py-10">
           <p role="alert" className="text-danger">
             {loadError}
           </p>
@@ -191,7 +194,7 @@ export function PlanEditor() {
     return (
       <>
         <AppHeader />
-        <p className="mx-auto w-full max-w-4xl px-4 py-10 text-muted">Loading…</p>
+        <p className="mx-auto w-full max-w-6xl px-4 sm:px-8 py-10 text-muted">Loading…</p>
       </>
     );
 
@@ -246,7 +249,7 @@ export function PlanEditor() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 py-10">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 sm:px-8 py-10">
         <Link href="/plans" className="text-sm font-medium text-accent hover:underline">
           ← Your plans
         </Link>
@@ -266,13 +269,17 @@ export function PlanEditor() {
             />
           ) : (
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-bold tracking-tight">{plan.name}</h1>
+              <h1 className="title-band text-3xl font-extrabold tracking-wide">{plan.name}</h1>
               {plan.isActive && (
                 <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">
                   Active
                 </span>
               )}
-              <button type="button" className={smallButton} onClick={() => setRenaming('plan')}>
+              <button
+                type="button"
+                className={`${smallButton} ${smallButtonHover}`}
+                onClick={() => setRenaming('plan')}
+              >
                 Rename
               </button>
             </div>
@@ -373,7 +380,7 @@ export function PlanEditor() {
                   <button
                     type="button"
                     id={`${day.id}-up`}
-                    className={smallButton}
+                    className={`${smallButton} ${smallButtonHover}`}
                     disabled={d === 0}
                     aria-label={`Move ${day.name} earlier`}
                     onClick={() =>
@@ -389,7 +396,7 @@ export function PlanEditor() {
                   <button
                     type="button"
                     id={`${day.id}-down`}
-                    className={smallButton}
+                    className={`${smallButton} ${smallButtonHover}`}
                     disabled={d === days.length - 1}
                     aria-label={`Move ${day.name} later`}
                     onClick={() =>
@@ -405,7 +412,7 @@ export function PlanEditor() {
                   {renaming !== day.id && (
                     <button
                       type="button"
-                      className={smallButton}
+                      className={`${smallButton} ${smallButtonHover}`}
                       onClick={() => setRenaming(day.id)}
                     >
                       Rename
@@ -413,7 +420,7 @@ export function PlanEditor() {
                   )}
                   <button
                     type="button"
-                    className={`${smallButton} text-danger`}
+                    className={`${smallButton} ${smallButtonDangerHover} text-danger`}
                     aria-label={`Delete ${day.name}`}
                     onClick={() => {
                       const n = day.exercises.length;

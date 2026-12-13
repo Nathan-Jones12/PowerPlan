@@ -40,7 +40,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      <h1 className="text-2xl font-bold tracking-tight">Log in</h1>
+      <h1 className="title-band text-2xl font-extrabold tracking-wide">Log in</h1>
       <FormError message={error} />
       <Field label="Email" name="email" type="email" autoComplete="email" required />
       <Field

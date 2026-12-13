@@ -82,6 +82,9 @@ export type Profile = {
   daysPerWeek: number;
   sessionMinutes: number;
   units: Units;
+  /** Optional; with the latest weigh-in it gives BMI. */
+  heightCm: number | null;
+  latestWeight: WeightEntry | null;
   readinessFlagged: boolean;
   readinessAnsweredAt: string | null;
   equipmentIds: number[];
@@ -90,6 +93,9 @@ export type Profile = {
   clearancePending: string[];
 };
 export type Me = { user: User; profile: Profile | null };
+
+/** One weigh-in. `date` is the user's local calendar date; weight is always kg. */
+export type WeightEntry = { id: string; date: string; weightKg: number };
 
 export type Warning = {
   limitation: string;
@@ -247,6 +253,8 @@ export type ProgressSummary = {
   streakWeeks: number;
   workoutsThisWeek: number;
   totalWorkouts: number;
+  /** Reps × weight across all finished workouts, in kg. */
+  totalLiftedKg: number;
   lastWorkout: string | null;
   weeklyVolume: WeekVolume[];
   strengthExercises: { id: number; slug: string; name: string; workouts: number }[];

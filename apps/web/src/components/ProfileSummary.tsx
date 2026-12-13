@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Profile } from '@/lib/api';
 import { EXPERIENCE, GOAL_LABELS, LOCATIONS } from '@/lib/questionnaire';
+import { formatHeight } from '@/lib/body';
 
 /** Health notices first (they matter most), then a compact summary of the answers. */
 export function ProfileSummary({ profile }: { profile: Profile }) {
@@ -37,7 +38,10 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
         </div>
       )}
 
-      <section aria-labelledby="profile-heading" className="rounded-xl border border-line p-6">
+      <section
+        aria-labelledby="profile-heading"
+        className="rounded-xl border border-line bg-surface p-6"
+      >
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="profile-heading" className="text-lg font-semibold">
             Your profile
@@ -60,6 +64,8 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
           </dd>
           <dt className="text-muted">Limitations</dt>
           <dd>{limitations}</dd>
+          <dt className="text-muted">Height</dt>
+          <dd>{profile.heightCm ? formatHeight(profile.heightCm, profile.units) : 'Not set'}</dd>
           <dt className="text-muted">Units</dt>
           <dd>{profile.units}</dd>
         </dl>

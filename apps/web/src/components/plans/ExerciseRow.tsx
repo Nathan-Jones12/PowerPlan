@@ -9,7 +9,10 @@ import { UncheckedBadge, WarningBadge } from '@/components/library/Badges';
 const input =
   'h-10 w-full rounded-lg border border-line bg-background px-2 text-base tabular-nums outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30';
 const iconButton =
-  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-line px-2 text-sm font-medium hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-line px-2 font-display text-base font-bold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
+const iconButtonHover =
+  'enabled:hover:border-accent enabled:hover:bg-accent/10 enabled:hover:text-accent';
+const iconButtonDangerHover = 'enabled:hover:border-danger enabled:hover:bg-danger/10';
 
 type Field = keyof Prescription;
 
@@ -109,7 +112,10 @@ export function ExerciseRow({
           {index + 1}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <Link href={`/library/${ex.slug}`} className="font-semibold hover:underline">
+          <Link
+            href={`/library/${ex.slug}`}
+            className="font-semibold hover:text-accent hover:underline"
+          >
             {name}
           </Link>
           <span className="text-sm text-muted">{capitalize(ex.primaryMuscle)}</span>
@@ -133,7 +139,7 @@ export function ExerciseRow({
           <button
             type="button"
             id={id('up')}
-            className={iconButton}
+            className={`${iconButton} ${iconButtonHover}`}
             disabled={index === 0}
             onClick={() => onMove(index - 1)}
             aria-label={`Move ${name} up`}
@@ -143,19 +149,24 @@ export function ExerciseRow({
           <button
             type="button"
             id={id('down')}
-            className={iconButton}
+            className={`${iconButton} ${iconButtonHover}`}
             disabled={index === count - 1}
             onClick={() => onMove(index + 1)}
             aria-label={`Move ${name} down`}
           >
             ↓
           </button>
-          <button type="button" className={iconButton} onClick={onSwap} aria-label={`Swap ${name}`}>
+          <button
+            type="button"
+            className={`${iconButton} ${iconButtonHover}`}
+            onClick={onSwap}
+            aria-label={`Swap ${name}`}
+          >
             Swap
           </button>
           <button
             type="button"
-            className={`${iconButton} text-danger`}
+            className={`${iconButton} ${iconButtonDangerHover} text-danger`}
             onClick={onRemove}
             aria-label={`Remove ${name}`}
           >

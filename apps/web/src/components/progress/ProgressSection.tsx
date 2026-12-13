@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   Bar,
   BarChart,
@@ -20,9 +20,12 @@ import {
   type ProgressSummary,
   type Units,
   type WeekVolume,
+  type WeightEntry,
 } from '@/lib/api';
+import { BMI_NOTE, bmi, bmiCategory } from '@/lib/body';
 import { capitalize } from '@/lib/exercises';
 import { fromKg } from '@/lib/units';
+import { WeightCard } from './WeightCard';
 
 // Recessive axes and grid; one series colour from the theme (validated in both modes).
 const AXIS = { stroke: 'var(--line)', tick: { fill: 'var(--muted)', fontSize: 12 } } as const;
@@ -39,12 +42,30 @@ function timeZone() {
   }
 }
 
-function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
+const compact = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
+
+/** One scoreboard number: small orange label, big condensed figure, optional unit and note. */
+function Stat({
+  label,
+  value,
+  unit,
+  hint,
+}: {
+  label: string;
+  value: string;
+  unit?: string;
+  hint?: ReactNode;
+}) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line p-4">
-      <span className="text-sm text-muted">{label}</span>
-      <span className="text-3xl font-bold tabular-nums">{value}</span>
-      {hint && <span className="text-xs text-muted">{hint}</span>}
+    <div className="flex flex-col gap-2 rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5">
+      <span className="font-display text-sm font-bold uppercase tracking-widest text-accent">
+        {label}
+      </span>
+      <span className="font-display text-5xl font-extrabold leading-none tabular-nums sm:text-6xl">
+        {value}
+        {unit && <span className="ml-1.5 text-2xl font-bold text-muted">{unit}</span>}
+      </span>
+      {hint && <span className="text-sm text-muted">{hint}</span>}
     </div>
   );
 }
@@ -84,7 +105,7 @@ function VolumeChart({ weeks }: { weeks: WeekVolume[] }) {
     );
   };
   return (
-    <figure className="flex flex-col gap-3 rounded-xl border border-line p-4">
+    <figure className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <figcaption>
         <h3 className="font-semibold">Working sets per week</h3>
         <p className="text-sm text-muted">Last 8 weeks. Hover a bar for the muscles trained.</p>
@@ -175,7 +196,7 @@ function StrengthChart({
   const first = data[0];
 
   return (
-    <figure className="flex flex-col gap-3 rounded-xl border border-line p-4">
+    <figure className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
       <figcaption className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-semibold">Estimated one-rep max</h3>
@@ -279,15 +300,30 @@ function StrengthChart({
   );
 }
 
-/** The dashboard's progress block: stat tiles, weekly sets and the strength trend. */
-export function ProgressSection({ units, daysPerWeek }: { units: Units; daysPerWeek: number }) {
+/** The dashboard's progress block: the scoreboard, body weight, weekly sets and strength trend. */
+export function ProgressSection({
+  units,
+  daysPerWeek,
+  heightCm,
+}: {
+  units: Units;
+  daysPerWeek: number;
+  heightCm: number | null;
+}) {
   const tz = useMemo(() => timeZone(), []);
   const [summary, setSummary] = useState<ProgressSummary | null>(null);
+  const [weights, setWeights] = useState<WeightEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    api<ProgressSummary>(`/api/progress/summary?tz=${encodeURIComponent(tz)}`)
-      .then(setSummary)
+    Promise.all([
+      api<ProgressSummary>(`/api/progress/summary?tz=${encodeURIComponent(tz)}`),
+      api<{ entries: WeightEntry[] }>('/api/metrics'),
+    ])
+      .then(([s, m]) => {
+        setSummary(s);
+        setWeights(m.entries);
+      })
       .catch((e) => setError(e instanceof ApiError ? e.message : 'Could not load your progress.'));
   }, [tz]);
 
@@ -297,50 +333,84 @@ export function ProgressSection({ units, daysPerWeek }: { units: Units; daysPerW
         {error}
       </p>
     );
-  if (!summary) return <p className="text-muted">Loading your progress…</p>;
+  if (!summary || !weights) return <p className="text-muted">Loading your progress…</p>;
+
+  const latest = weights.at(-1);
+  const bodyMassIndex = bmi(latest?.weightKg, heightCm);
+  const lifted = fromKg(summary.totalLiftedKg, units);
 
   return (
     <section aria-labelledby="progress-heading" className="flex flex-col gap-4">
-      <h2 id="progress-heading" className="text-xl font-semibold">
+      <h2 id="progress-heading" className="text-2xl">
         Your progress
       </h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Tile
-          label="Workouts this week"
-          value={`${summary.workoutsThisWeek} / ${daysPerWeek}`}
-          hint="Goal from your profile"
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat
+          label="This week"
+          value={String(summary.workoutsThisWeek)}
+          unit={`/ ${daysPerWeek}`}
+          hint="Workouts, goal from your profile"
         />
-        <Tile
+        <Stat
           label="Streak"
-          value={`${summary.streakWeeks} week${summary.streakWeeks === 1 ? '' : 's'}`}
+          value={String(summary.streakWeeks)}
+          unit={summary.streakWeeks === 1 ? 'week' : 'weeks'}
           hint="Weeks in a row with a workout"
         />
-        <Tile
-          label="Total workouts"
-          value={String(summary.totalWorkouts)}
-          hint={summary.lastWorkout ? `Last: ${fmtDate(summary.lastWorkout)}` : undefined}
+        <Stat
+          label="Total lifted"
+          value={compact.format(lifted)}
+          unit={units}
+          hint={`Across ${summary.totalWorkouts} workout${summary.totalWorkouts === 1 ? '' : 's'}`}
+        />
+        <Stat
+          label="Body weight"
+          value={latest ? String(fromKg(latest.weightKg, units)) : '–'}
+          unit={latest ? units : undefined}
+          hint={
+            bodyMassIndex !== null ? (
+              <span title={BMI_NOTE}>
+                BMI <strong className="text-foreground">{bodyMassIndex}</strong> ·{' '}
+                {bmiCategory(bodyMassIndex)}
+              </span>
+            ) : !latest ? (
+              'Log a weigh-in below'
+            ) : (
+              <>
+                <Link href="/onboarding" className="font-medium text-accent hover:underline">
+                  Add your height
+                </Link>{' '}
+                to see your BMI
+              </>
+            )
+          }
         />
       </div>
-      {summary.totalWorkouts === 0 ? (
-        <p className="rounded-xl border border-line p-6 text-muted">
-          Finish a workout and your charts will appear here.{' '}
-          <Link href="/workout" className="font-medium text-accent hover:underline">
-            Start one
-          </Link>
-          .
-        </p>
-      ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <VolumeChart weeks={summary.weeklyVolume} />
-          {summary.strengthExercises.length > 0 ? (
-            <StrengthChart exercises={summary.strengthExercises} units={units} tz={tz} />
-          ) : (
-            <p className="rounded-xl border border-line p-6 text-sm text-muted">
-              Log a weighted set of 12 reps or fewer to see your estimated one-rep max.
-            </p>
-          )}
-        </div>
-      )}
+      {bodyMassIndex !== null && <p className="text-xs text-muted">{BMI_NOTE}</p>}
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <WeightCard entries={weights} units={units} onChange={setWeights} />
+        {summary.totalWorkouts === 0 ? (
+          <p className="rounded-xl border border-line bg-surface p-6 text-muted lg:col-span-2">
+            Finish a workout and your training charts will appear here.{' '}
+            <Link href="/workout" className="font-medium text-accent hover:underline">
+              Start one
+            </Link>
+            .
+          </p>
+        ) : (
+          <>
+            <VolumeChart weeks={summary.weeklyVolume} />
+            {summary.strengthExercises.length > 0 ? (
+              <StrengthChart exercises={summary.strengthExercises} units={units} tz={tz} />
+            ) : (
+              <p className="rounded-xl border border-line bg-surface p-6 text-sm text-muted">
+                Log a weighted set of 12 reps or fewer to see your estimated one-rep max.
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </section>
   );
 }

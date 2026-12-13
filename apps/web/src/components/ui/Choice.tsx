@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 const card =
-  'flex flex-col gap-3 rounded-xl border border-line p-4 transition hover:border-foreground/30 has-[:checked]:border-accent has-[:checked]:bg-accent/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40';
+  'flex flex-col gap-3 rounded-xl border border-line p-4 transition hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/5 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40';
 
 type ChoiceProps = {
   type: 'radio' | 'checkbox';
@@ -58,7 +58,7 @@ export function Pills<T extends string | number>({
         {options.map((o) => (
           <label
             key={String(o.value)}
-            className="flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-line px-4 text-sm font-medium transition hover:border-foreground/30 has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40"
+            className="flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-line px-4 text-sm font-medium transition hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent/40"
           >
             <input
               type="radio"

@@ -4,6 +4,7 @@ import { pool, query, withTransaction, type Queryable } from '../db.js';
 import { HttpError } from '../lib/errors.js';
 import { requireAuth } from '../lib/auth.js';
 import { GOALS, type Goal } from './reference.js';
+import { latestWeighIn } from './metrics.js';
 
 /** The readiness screen has this many yes/no questions (wording lives in the web app). */
 export const READINESS_QUESTION_COUNT = 7;
@@ -34,6 +35,8 @@ const ProfileBody = z.object({
   daysPerWeek: z.number().int().min(1).max(7),
   sessionMinutes: z.number().int().min(10).max(240),
   units: z.enum(['lb', 'kg']),
+  // Optional (for BMI). Omitted keeps the saved height; null clears it.
+  heightCm: z.number().min(90).max(250).nullable().optional(),
   // Only whether any answer was "yes" is stored, not the individual answers.
   readinessAnswers: z.array(z.boolean()).length(READINESS_QUESTION_COUNT).optional(),
   // Optional so the questionnaire can save everything in one transaction.
@@ -59,11 +62,12 @@ export async function loadProfile(userId: string, db: Queryable = pool) {
     daysPerWeek: number;
     sessionMinutes: number;
     units: string;
+    heightCm: number | null;
     readinessFlagged: boolean;
     readinessAnsweredAt: string | null;
   }>(
     `SELECT goal, experience, location, days_per_week AS "daysPerWeek",
-            session_minutes AS "sessionMinutes", units,
+            session_minutes AS "sessionMinutes", units, height_cm AS "heightCm",
             readiness_flagged AS "readinessFlagged", readiness_answered_at AS "readinessAnsweredAt"
      FROM profiles WHERE user_id = $1`,
     [userId],
@@ -87,6 +91,7 @@ export async function loadProfile(userId: string, db: Queryable = pool) {
     ...rows[0],
     equipmentIds: equipment.rows.map((r) => r.id),
     limitations: limitations.rows,
+    latestWeight: await latestWeighIn(userId, db),
     // While this isn't empty, activating a plan shows a health notice the user must accept.
     clearancePending: pendingClearance.map((l) => l.name),
   };
@@ -162,6 +167,7 @@ profileRouter.put('/', async (req, res) => {
     const { rowCount } = await db.query(
       `UPDATE profiles SET goal = $2, experience = $3, location = $4, days_per_week = $5,
               session_minutes = $6, units = $7,
+              height_cm = CASE WHEN $9::boolean THEN $10::numeric ELSE height_cm END,
               readiness_flagged = COALESCE($8::boolean, readiness_flagged),
               readiness_answered_at = CASE WHEN $8::boolean IS NULL THEN readiness_answered_at ELSE now() END
        WHERE user_id = $1`,
@@ -174,6 +180,8 @@ profileRouter.put('/', async (req, res) => {
         body.sessionMinutes,
         body.units,
         readinessFlagged,
+        body.heightCm !== undefined,
+        body.heightCm ?? null,
       ],
     );
     if (!rowCount) {
@@ -181,8 +189,9 @@ profileRouter.put('/', async (req, res) => {
         throw new HttpError(400, 'Please answer the readiness questions');
       await db.query(
         `INSERT INTO profiles (user_id, goal, experience, location, days_per_week,
-                               session_minutes, units, readiness_flagged, readiness_answered_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())`,
+                               session_minutes, units, readiness_flagged, readiness_answered_at,
+                               height_cm)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now(), $9)`,
         [
           userId,
           body.goal,
@@ -192,6 +201,7 @@ profileRouter.put('/', async (req, res) => {
           body.sessionMinutes,
           body.units,
           readinessFlagged,
+          body.heightCm ?? null,
         ],
       );
       // A new profile always gets equipment, even if the client sent none (bodyweight).

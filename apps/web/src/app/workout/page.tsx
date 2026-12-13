@@ -89,8 +89,8 @@ export default function WorkoutPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight">Workout</h1>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 sm:px-8 py-10">
+        <h1 className="title-band text-3xl font-extrabold tracking-wide">Workout</h1>
         <FormError message={error} />
 
         {open && (
@@ -104,7 +104,7 @@ export default function WorkoutPage() {
             </div>
             <Link
               href={`/workout/${open.id}`}
-              className="inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90"
+              className="inline-flex h-11 items-center rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30"
             >
               Resume
             </Link>
@@ -121,7 +121,7 @@ export default function WorkoutPage() {
             </p>
             <Link
               href="/plans"
-              className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90"
+              className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30"
             >
               Your plans
             </Link>
@@ -168,7 +168,7 @@ export default function WorkoutPage() {
                     <Link
                       href={`/plans/${plan.id}`}
                       aria-label={`Add exercises to ${d.name}`}
-                      className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm font-semibold hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex h-11 items-center rounded-lg border border-line px-5 font-display text-lg font-bold uppercase tracking-wide transition hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Add exercises
                     </Link>
@@ -199,7 +199,7 @@ export default function WorkoutPage() {
                 <li key={s.id}>
                   <Link
                     href={`/workout/${s.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-1 p-4 hover:bg-foreground/5"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 p-4 transition hover:bg-accent/10"
                   >
                     <span className="flex-1 font-medium">{s.dayName ?? 'Workout'}</span>
                     <span className="text-sm text-muted">

@@ -24,7 +24,7 @@ import { FormError } from '@/components/ui/FormError';
 
 function PlanCard({ plan }: { plan: PlanSummary }) {
   return (
-    <li className="rounded-xl border border-line transition hover:border-foreground/30 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent/40">
+    <li className="rounded-xl border border-line transition hover:border-accent hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent/40">
       <Link href={`/plans/${plan.id}`} className="flex flex-col gap-1 p-5 outline-none">
         <span className="flex items-center gap-2">
           <span className="font-semibold">{plan.name}</span>
@@ -155,8 +155,8 @@ export default function PlansPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight">Your plans</h1>
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 sm:px-8 py-10">
+        <h1 className="title-band text-3xl font-extrabold tracking-wide">Your plans</h1>
 
         {error && (
           <p role="alert" className="text-danger">
@@ -186,7 +186,7 @@ export default function PlansPage() {
               </p>
               <Link
                 href="/onboarding"
-                className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-on-accent hover:opacity-90"
+                className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-display text-lg font-bold uppercase tracking-wide text-on-accent transition hover:brightness-110 hover:shadow-md hover:shadow-accent/30"
               >
                 Start the questionnaire
               </Link>
