@@ -84,6 +84,8 @@ export function WorkoutRunner() {
   const [painOpen, setPainOpen] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [busy, setBusy] = useState(false);
+  // True only right after finishing here, so an old workout doesn't say "Workout saved".
+  const [justSaved, setJustSaved] = useState(false);
   const [swaps, addSwap] = useTodaySwaps(id);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -151,7 +153,15 @@ export function WorkoutRunner() {
     );
 
   const { session, sets } = data;
-  if (session.endedAt) return <Summary data={data} units={units} swapped={Object.values(swaps)} />;
+  if (session.endedAt)
+    return (
+      <Summary
+        data={data}
+        units={units}
+        swapped={Object.values(swaps)}
+        justSaved={justSaved}
+      />
+    );
 
   const done = exercise ? sets.filter((s) => s.exerciseId === exercise.id) : [];
   const nextSet = done.length + 1;
@@ -233,7 +243,16 @@ export function WorkoutRunner() {
   }
 
   if (finishing)
-    return <FinishForm data={data} onSaved={setData} onBack={() => setFinishing(false)} />;
+    return (
+      <FinishForm
+        data={data}
+        onSaved={(d) => {
+          setJustSaved(true);
+          setData(d);
+        }}
+        onBack={() => setFinishing(false)}
+      />
+    );
 
   return (
     <>
@@ -534,11 +553,14 @@ function Summary({
   data,
   units,
   swapped,
+  justSaved,
 }: {
   data: SessionDetail;
   units: Units;
   /** Exercises swapped in today (not in the plan day). */
   swapped: ExerciseCard[];
+  /** The workout was finished on this screen just now (not opened from history). */
+  justSaved: boolean;
 }) {
   const names = new Map(
     [...(data.day?.exercises.map((e) => e.exercise) ?? []), ...swapped].map((e) => [e.id, e.name]),
@@ -555,8 +577,11 @@ function Summary({
     <>
       <AppHeader />
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 sm:px-8 py-10">
-        <h1 className="title-band text-3xl font-extrabold tracking-wide" role="status">
-          Workout saved
+        <h1
+          className="title-band text-3xl font-extrabold tracking-wide"
+          role={justSaved ? 'status' : undefined}
+        >
+          {justSaved ? 'Workout saved' : 'Workout'}
         </h1>
         <p className="text-muted">
           {data.day ? `${data.day.name} · ` : ''}
