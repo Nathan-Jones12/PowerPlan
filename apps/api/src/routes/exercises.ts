@@ -208,11 +208,14 @@ exercisesRouter.get('/:idOrSlug/alternatives', async (req, res) => {
     alternatives: ranked.map((r) => ({
       ...toCard(lib.byId.get(r.id)!, lib, r.warnings),
       score: r.score,
-      tags: r.tags.map((t) => ({
-        reason: t.reason,
-        limitation: t.limitation,
-        limitationName: t.limitation ? (lib.limitationNames.get(t.limitation) ?? null) : null,
-      })),
+      // Only explain a swap with a limitation the user actually has (or one with no limitation).
+      tags: r.tags
+        .filter((t) => !t.limitation || limitations.has(t.limitation))
+        .map((t) => ({
+          reason: t.reason,
+          limitation: t.limitation,
+          limitationName: t.limitation ? (lib.limitationNames.get(t.limitation) ?? null) : null,
+        })),
     })),
     notice: ALTERNATIVES_NOTICE,
   });

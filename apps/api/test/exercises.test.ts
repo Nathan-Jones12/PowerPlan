@@ -236,6 +236,8 @@ describe('GET /api/exercises/:idOrSlug/alternatives', () => {
     for (const a of alts) {
       expect(a.equipment.every((e) => e === 'bodyweight' || e === 'dumbbells')).toBe(true);
       expect(a.checked).toBe(true);
+      // Swap reasons only mention limitations this user has (knee), never someone else's.
+      for (const t of a.tags) expect([null, 'knee']).toContain(t.limitation);
     }
     const scores = alts.map((a) => a.score);
     expect(scores).toEqual([...scores].sort((x, y) => y - x));

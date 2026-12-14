@@ -10,6 +10,9 @@ const API_ORIGIN = (process.env.API_ORIGIN ?? 'http://localhost:4000').replace(/
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The image optimizer route (/_next/image) returns 404 behind the vercel.json services
+  // routing, which broke the header logo. Serve images as-is instead.
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       '*.css': {
