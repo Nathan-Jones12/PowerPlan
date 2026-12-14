@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111113" />
+    <title>Offline · PowerPlan</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #111113;
+        color: #f4f4f5;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        text-align: center;
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+      main {
+        max-width: 22rem;
+      }
+      img {
+        width: 96px;
+        height: 96px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        margin: 1rem 0 0.5rem;
+      }
+      p {
+        color: #a1a1aa;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        margin: 0 0 1.5rem;
+      }
+      button {
+        background: #ff7a00;
+        color: #140800;
+        border: 0;
+        border-radius: 0.5rem;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.05rem;
+        padding: 0.75rem 1.5rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/logo.png" alt="PowerPlan" />
+      <h1>You're offline</h1>
+      <p>PowerPlan needs a connection to load your plans and save your workouts.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
