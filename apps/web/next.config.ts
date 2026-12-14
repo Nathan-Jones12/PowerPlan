@@ -21,6 +21,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The service worker must never be cached by the browser or a CDN, so a new deploy's
+  // worker is picked up on the next visit.
+  async headers() {
+    return [
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     if (process.env.VERCEL) return [];
     return [{ source: '/api/:path*', destination: `${API_ORIGIN}/api/:path*` }];
